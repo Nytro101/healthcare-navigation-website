@@ -75,21 +75,23 @@ src/
 
 ### Design rules
 
-The look borrows from public-transit signage: a referral is a trip with stops, and our job is making
-sure the family arrives. The design follows Anthropic's `frontend-design` guidance to avoid a generic,
-template look.
+The site is set like a printed handbook for families: paper, ink, numbered chapters, ruled lines.
+It should look like something a person designed and printed, not a website template.
 
-- **One typeface:** Atkinson Hyperlegible Next, made by the Braille Institute for low-vision readers.
-- **Flat colours only:** ink `#14213D`, route blue `#1F5FAD`, route green `#1A6E44`, signal yellow `#F2B41B`,
-  signage grey `#E9ECEE`, white. No gradients, glows, blur, or shadows. Yellow is a fill colour, never text on white.
-- **Shapes:** rectangles with small corner radii. No pill shapes. Circles are used only for route stops
-  and status markers.
-- **Motion:** one animated moment (the route map on the home page). Everything else moves only when the
-  visitor does something. No scroll fade-ins.
-- **Words:** sentence case, no ALL-CAPS labels, no arrows or "·" separators in text, no made-up statistics.
-  Buttons say exactly what happens ("Read the full guide", not "Learn more").
-- **Structure carries meaning:** numbers only on real sequences (route stops, guide steps, the follow-up
-  schedule). Each guide has a route colour in `src/data/routes.ts`, used on its icon, page stripe, and step line.
+- **Two typefaces:** Source Serif 4 for headings and numbers; Atkinson Hyperlegible Next (made by the
+  Braille Institute for low-vision readers) for everything people read.
+- **Colours:** paper `#F7F3EA`, ink `#1D1B18`, one accent, rubric red `#8C2A1B` (headings numbers, links,
+  warnings), darker paper `#ECE4D3` for set-apart sections. Highlighter `#F0D77A` is a fill only.
+  No gradients, glows, blur or shadows. Every guide uses the same accent (`src/data/routes.ts`).
+- **Shapes:** square corners, hairline and double rules instead of boxes. No pill shapes, no card grids.
+  Circles only for route stops and status markers.
+- **Layout:** pages open with a plain title block (where you are, serif title, intro, rule). The home page
+  is a title page with a table of contents, then numbered chapters. Lists of things (offers, roles,
+  values) are numbered rows, not icon cards.
+- **Motion:** one animated moment (the route line on the home page). Everything else moves only when the
+  visitor does something.
+- **Words:** sentence case, no ALL-CAPS labels, no arrows or "·" in text, no made-up statistics, no
+  "Get in touch" style filler. Links and buttons say exactly what happens.
 
 ### Accessibility rules (please keep these)
 

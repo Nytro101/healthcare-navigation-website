@@ -40,7 +40,7 @@ export function ContactForm({ kind }: { kind: 'contact' | 'feedback' }) {
 
   return (
     <form onSubmit={onSubmit} className="space-y-5" noValidate>
-      <div className="flex gap-3 rounded-md border-l-8 border-signal bg-signage p-4 text-ink">
+      <div className="flex gap-3 rounded-md border-l-4 border-rubric bg-signage p-4 text-ink">
         <AlertTriangle aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
         <p>
           Please do <strong>not</strong> include symptoms, diagnoses, medical records, insurance or ID numbers, immigration

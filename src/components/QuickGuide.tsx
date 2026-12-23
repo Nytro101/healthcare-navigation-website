@@ -28,12 +28,12 @@ export function QuickGuide() {
   const journey = topic?.journey ? getJourney(topic.journey) : undefined
 
   return (
-    <div className="rounded-lg border-2 border-ink bg-white p-5 text-foreground sm:p-8">
+    <div className="border border-ink bg-card p-5 text-foreground sm:p-8">
       {/* Two-stop progress line: choose a topic, then see your questions. */}
       <div className="mb-6 flex items-center gap-3 text-base font-bold text-ink">
         <span aria-live="polite">Step {topic ? 2 : 1} of 2</span>
         <span aria-hidden="true" className="relative h-2 flex-1 bg-signage">
-          <motion.span className="absolute inset-y-0 left-0 bg-route-blue" animate={{ width: topic ? '100%' : '50%' }} />
+          <motion.span className="absolute inset-y-0 left-0 bg-ink" animate={{ width: topic ? '100%' : '50%' }} />
         </span>
       </div>
 
@@ -56,7 +56,7 @@ export function QuickGuide() {
                     onClick={() => choose(t)}
                     // The left edge shows the colour of the guide this topic leads to.
                     style={{ borderLeftColor: (t.journey && routes[t.journey]?.color) || defaultRoute.color }}
-                    className="flex w-full cursor-pointer items-center gap-4 rounded-md border-2 border-border border-l-8 p-4 text-left hover:border-ink hover:bg-signage"
+                    className="flex w-full cursor-pointer items-center gap-4 border border-rule border-l-4 p-4 text-left hover:border-ink hover:bg-signage"
                   >
                     <span>
                       <span className="block text-lg font-semibold">{t.label}</span>

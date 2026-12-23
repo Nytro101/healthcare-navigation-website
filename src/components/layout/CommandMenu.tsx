@@ -107,7 +107,7 @@ export function CommandMenu({ open, onOpenChange }: { open: boolean; onOpenChang
                 aria-selected={i === active}
                 onPointerMove={() => setActive(i)}
                 onClick={() => go(item)}
-                className={cn('flex cursor-pointer items-center gap-4 rounded-md border-l-4 px-4 py-3', i === active ? 'border-signal bg-signage' : 'border-transparent')}
+                className={cn('flex cursor-pointer items-center gap-4 rounded-md border-l-4 px-4 py-3', i === active ? 'border-rubric bg-signage' : 'border-transparent')}
               >
                 <span className="grid size-10 shrink-0 place-items-center rounded-md bg-ink text-white">
                   <Icon aria-hidden="true" className="size-5" />

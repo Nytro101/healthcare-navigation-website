@@ -1,13 +1,12 @@
 import { Link } from 'react-router-dom'
 
 import { Container, PageHero, SectionHeading } from '@/components/section'
-import { Button } from '@/components/ui/button'
 import { volunteerLimits, volunteerRoles } from '@/data/content'
 
 const limitCols = [
-  { key: 'can', title: 'Volunteers can', color: 'border-route-green', text: 'text-route-green' },
-  { key: 'mustHandOff', title: 'Volunteers must hand off', color: 'border-signal', text: 'text-ink' },
-  { key: 'never', title: 'Volunteers never', color: 'border-alert', text: 'text-alert' },
+  { key: 'can', title: 'Volunteers can', text: 'text-route-green' },
+  { key: 'mustHandOff', title: 'Volunteers must hand off', text: 'text-ink' },
+  { key: 'never', title: 'Volunteers never', text: 'text-alert' },
 ] as const
 
 export default function GetInvolved() {
@@ -23,11 +22,14 @@ export default function GetInvolved() {
       <section className="py-16">
         <Container>
           <SectionHeading title="Volunteer roles" />
-          <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-            {volunteerRoles.map((r) => (
-              <div key={r.title} className="border-t-2 border-ink pt-4">
-                <dt className="text-xl font-bold text-ink">{r.title}</dt>
-                <dd className="mt-2 text-lg text-muted-foreground">{r.body}</dd>
+          <dl className="max-w-4xl border-b border-ink">
+            {volunteerRoles.map((r, i) => (
+              <div key={r.title} className="grid grid-cols-[2.5rem_1fr] gap-x-4 border-t border-ink py-5 md:grid-cols-[3rem_15rem_1fr]">
+                <span aria-hidden="true" className="row-span-2 font-serif text-3xl leading-none text-rubric md:row-span-1">
+                  {i + 1}
+                </span>
+                <dt className="font-serif text-xl font-semibold text-ink">{r.title}</dt>
+                <dd className="mt-1 text-lg text-muted-foreground md:mt-0">{r.body}</dd>
               </div>
             ))}
           </dl>
@@ -40,15 +42,15 @@ export default function GetInvolved() {
             title="The rules every volunteer learns first"
             intro="Many of our volunteers are under 18, so an adult supervisor is always involved. These limits protect families."
           />
-          <div className="grid gap-6 lg:grid-cols-3">
-            {limitCols.map(({ key, title, color, text }) => (
-              <section key={key} aria-labelledby={`limit-${key}`} className={`rounded-lg border-t-8 bg-white p-6 ${color}`}>
-                <h3 id={`limit-${key}`} className={`text-xl font-bold ${text}`}>
+          <div className="grid gap-x-10 gap-y-10 border-t-[3px] border-double border-ink pt-6 lg:grid-cols-3">
+            {limitCols.map(({ key, title, text }) => (
+              <section key={key} aria-labelledby={`limit-${key}`} className="min-w-0">
+                <h3 id={`limit-${key}`} className={`text-2xl ${text}`}>
                   {title}
                 </h3>
                 <ul className="mt-4 space-y-3">
                   {volunteerLimits[key].map((item) => (
-                    <li key={item} className="border-t border-border pt-3">
+                    <li key={item} className="border-t border-rule pt-3 text-lg">
                       {item}
                     </li>
                   ))}
@@ -60,16 +62,18 @@ export default function GetInvolved() {
       </section>
 
       <section className="py-16">
-        <Container className="flex flex-col items-start gap-6 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-2xl">
-            <h2 className="text-3xl font-bold text-ink">Interested, or want to be an adult advisor?</h2>
-            <p className="mt-3 text-lg text-muted-foreground">
-              We especially need a social worker, nurse, community health worker, or teacher with community ties.
+        <Container>
+          <div className="max-w-2xl border-t-[3px] border-double border-ink pt-6 text-lg text-ink/90">
+            <h2 className="text-3xl text-ink">Adult advisors</h2>
+            <p className="mt-3">
+              Every volunteer works under an adult advisor. We especially need a social worker, nurse, community health worker,
+              or teacher with community ties. If that is you, or you want to volunteer,{' '}
+              <Link className="font-bold text-ink underline decoration-rubric decoration-2 underline-offset-4" to="/contact">
+                write to us from the contact page
+              </Link>
+              .
             </p>
           </div>
-          <Button asChild size="lg">
-            <Link to="/contact">Contact us</Link>
-          </Button>
         </Container>
       </section>
     </>

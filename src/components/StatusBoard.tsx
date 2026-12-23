@@ -13,20 +13,20 @@ const columns = [
 
 export function StatusBoard() {
   return (
-    <div className="grid gap-px overflow-hidden rounded-lg border-2 border-ink bg-ink md:grid-cols-3">
+    <div className="grid gap-x-10 gap-y-10 border-t border-ink pt-6 md:grid-cols-3">
       {columns.map(({ key, fill, ring }) => {
         const col = statusBoard[key]
         return (
-          <section key={key} aria-labelledby={`status-${key}`} className="bg-white p-6">
-            <h3 id={`status-${key}`} className="flex items-center gap-3 text-xl font-bold text-ink">
-              <span aria-hidden="true" className={`relative size-5 shrink-0 overflow-hidden rounded-full border-[3px] bg-white ${ring}`}>
+          <section key={key} aria-labelledby={`status-${key}`} className="min-w-0">
+            <h3 id={`status-${key}`} className="flex items-center gap-3 text-2xl text-ink">
+              <span aria-hidden="true" className={`relative size-5 shrink-0 overflow-hidden rounded-full border-[3px] bg-paper ${ring}`}>
                 <span className={`absolute inset-y-0 left-0 ${fill}`} />
               </span>
               {col.title}
             </h3>
             <ul className="mt-4 space-y-3">
               {col.items.map((item) => (
-                <li key={item} className="border-t border-border pt-3">
+                <li key={item} className="border-t border-rule pt-3">
                   {item}
                 </li>
               ))}
@@ -40,7 +40,7 @@ export function StatusBoard() {
 
 export function WhatWeDontDo() {
   return (
-    <section aria-labelledby="dont-do" className="rounded-lg border-2 border-alert p-6">
+    <section aria-labelledby="dont-do" className="border border-rubric bg-card p-6">
       <h3 id="dont-do" className="text-xl font-bold text-alert">
         What CarePath does not do
       </h3>

@@ -26,7 +26,7 @@ export function Layout() {
       <button
         type="button"
         onClick={() => mainRef.current?.focus()}
-        className="sr-only z-50 rounded-md border-2 border-ink bg-white px-4 py-3 font-bold focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[80]"
+        className="sr-only z-50 rounded-md border border-ink bg-card px-4 py-3 font-bold focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[80]"
       >
         Skip to content
       </button>

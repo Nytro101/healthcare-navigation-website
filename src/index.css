@@ -1,22 +1,23 @@
 /*
-  CarePath design tokens.
+  CarePath design tokens: a printed handbook for families.
 
-  The look borrows from public-transit signage: a referral is a trip with stops,
-  and our job is making sure the family arrives. Flat colours only (no gradients),
-  small corner radii (no pill shapes), one typeface.
+  Paper background, ink text, a serif for headings and plain Atkinson Hyperlegible
+  for reading. One accent, a rubric red, used the way old manuals mark headings and
+  warnings. Flat colours, square corners, ruled lines instead of boxes and shadows.
 
-  Contrast (WCAG AA needs 4.5:1 for normal text):
-    ink on white 16:1 · blue on white 6.4:1 · green on white 5.6:1
-    muted on white 7.5:1 · ink on yellow 8.6:1 · white on ink 16:1
-  Yellow is a fill colour only. Never use it for text on white.
+  Contrast on paper (#f7f3ea), WCAG AA needs 4.5:1:
+    ink 15.6:1, rubric 8.0:1, pen blue 8.9:1, green 7.4:1, muted 7.0:1.
+  Highlighter is a fill colour only, always with ink text.
 */
 @import "tailwindcss";
 @import "@fontsource-variable/atkinson-hyperlegible-next";
+@import "@fontsource-variable/source-serif-4";
 
 @theme inline {
   /* Atkinson Hyperlegible was designed by the Braille Institute for low-vision readers. */
   --font-sans: "Atkinson Hyperlegible Next Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Atkinson Hyperlegible Next Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Source Serif 4 Variable", Georgia, "Times New Roman", serif;
+  --font-serif: "Source Serif 4 Variable", Georgia, "Times New Roman", serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -42,6 +43,9 @@
   --color-signal: var(--signal);
   --color-signage: var(--signage);
   --color-alert: var(--alert);
+  --color-paper: var(--background);
+  --color-rubric: var(--rubric);
+  --color-rule: var(--border);
 
   /* Older names kept so existing pages keep working. */
   --color-brand-navy: var(--ink);
@@ -51,38 +55,39 @@
   --color-brand-sand: var(--signage);
   --color-brand-ink: var(--ink);
 
-  --radius-sm: 3px;
-  --radius-md: 4px;
-  --radius-lg: 6px;
-  --radius-xl: 8px;
-  --radius-2xl: 8px;
-  --radius-3xl: 10px;
+  --radius-sm: 1px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 3px;
+  --radius-2xl: 3px;
+  --radius-3xl: 3px;
 }
 
 :root {
-  --ink: #14213d;
-  --route-blue: #1f5fad;
-  --route-green: #1a6e44;
-  --signal: #f2b41b;
-  --signage: #e9ecee;
-  --alert: #b3261e;
+  --ink: #1d1b18;
+  --rubric: #8c2a1b;
+  --route-blue: #234a73;
+  --route-green: #2f5d3a;
+  --signal: #f0d77a;
+  --signage: #ece4d3;
+  --alert: #8c2a1b;
 
-  --background: #ffffff;
-  --foreground: #14213d;
-  --card: #ffffff;
-  --card-foreground: #14213d;
-  --primary: #14213d;
-  --primary-foreground: #ffffff;
-  --secondary: #e9ecee;
-  --secondary-foreground: #14213d;
-  --muted: #f3f4f6;
-  --muted-foreground: #4a5568;
-  --accent: #e9ecee;
-  --accent-foreground: #14213d;
-  --destructive: #b3261e;
-  --border: #d3d8de;
-  --input: #8a94a6;
-  --ring: #f2b41b;
+  --background: #f7f3ea;
+  --foreground: #1d1b18;
+  --card: #fffdf8;
+  --card-foreground: #1d1b18;
+  --primary: #1d1b18;
+  --primary-foreground: #fffdf8;
+  --secondary: #ece4d3;
+  --secondary-foreground: #1d1b18;
+  --muted: #efe9dc;
+  --muted-foreground: #554f47;
+  --accent: #ece4d3;
+  --accent-foreground: #1d1b18;
+  --destructive: #8c2a1b;
+  --border: #c9bfa9;
+  --input: #8a8170;
+  --ring: #1d1b18;
 }
 
 @layer base {
@@ -100,16 +105,24 @@
   }
   h1,
   h2,
-  h3,
-  h4 {
+  h3 {
     @apply font-display text-balance;
-    letter-spacing: -0.015em;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    font-optical-sizing: auto;
   }
-  /* Thick yellow focus ring with an ink edge: visible on white, grey, and ink backgrounds. */
+  h4 {
+    @apply text-balance;
+  }
+  a {
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 1px;
+  }
+  /* Thick ink focus ring with a highlighter edge: visible on paper and on ink. */
   :focus-visible {
-    outline: 3px solid var(--signal);
-    outline-offset: 2px;
-    box-shadow: 0 0 0 5px var(--ink);
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--signal);
   }
 }
 

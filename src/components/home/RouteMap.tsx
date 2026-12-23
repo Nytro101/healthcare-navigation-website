@@ -39,14 +39,14 @@ export function RouteMap() {
         {/* The route line: vertical on phones, horizontal on wider screens. */}
         <motion.span
           aria-hidden="true"
-          className="absolute left-[0.9rem] top-4 bottom-4 w-2 origin-top bg-route-blue md:hidden"
+          className="absolute left-[1.15rem] top-4 bottom-4 w-0.5 origin-top bg-ink md:hidden"
           initial={{ scaleY: 0 }}
           animate={{ scaleY: 1 }}
           transition={{ duration: LINE_SECONDS, ease: 'easeInOut' }}
         />
         <motion.span
           aria-hidden="true"
-          className="absolute left-4 right-[calc(25%-1rem)] top-[0.9rem] hidden h-2 origin-left bg-route-blue md:block"
+          className="absolute left-4 right-[calc(25%-1rem)] top-[1.2rem] hidden h-0.5 origin-left bg-ink md:block"
           initial={{ scaleX: 0 }}
           animate={{ scaleX: 1 }}
           transition={{ duration: LINE_SECONDS, ease: 'easeInOut' }}
@@ -58,24 +58,24 @@ export function RouteMap() {
             <li key={stop.title} className="relative flex gap-5 pb-8 md:block md:pb-0 md:pr-6">
               <motion.span
                 aria-hidden="true"
-                className="relative z-10 grid size-10 shrink-0 place-items-center rounded-full border-[5px] border-ink text-base font-bold"
-                initial={{ backgroundColor: '#ffffff', color: '#14213d' }}
-                animate={{ backgroundColor: last ? '#f2b41b' : '#ffffff' }}
+                className="relative z-10 grid size-10 shrink-0 place-items-center rounded-full border border-ink font-serif text-lg font-semibold"
+                initial={{ backgroundColor: '#f7f3ea', color: '#1d1b18' }}
+                animate={{ backgroundColor: last ? '#8c2a1b' : '#f7f3ea', color: last ? '#ffffff' : '#1d1b18' }}
                 transition={{ delay: (i / (stops.length - 1)) * LINE_SECONDS, duration: 0.25 }}
               >
                 {i + 1}
               </motion.span>
               <div className="md:mt-5">
-                <h3 className="text-xl font-bold text-ink">
+                <h3 className="text-xl text-ink">
                   <span className="sr-only">Stop {i + 1}: </span>
                   {stop.title}
                 </h3>
                 <p className="mt-2 text-muted-foreground">
-                  <span className="font-bold text-alert">Where it stalls: </span>
+                  <span className="font-bold text-rubric">Where it stalls: </span>
                   {stop.stall}
                 </p>
                 <p className="mt-2">
-                  <span className="font-bold text-route-blue">What we do: </span>
+                  <span className="font-bold text-ink">What we do: </span>
                   {stop.we}
                 </p>
               </div>

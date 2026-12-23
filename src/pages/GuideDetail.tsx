@@ -27,7 +27,7 @@ function journeyAsText(j: Journey) {
 
 function SideBox({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="border-t-4 border-ink pt-4">
+    <section className="border-t-[3px] border-double border-ink pt-4">
       <h2 className="text-xl font-bold text-ink">{title}</h2>
       <div className="mt-3">{children}</div>
     </section>
@@ -63,7 +63,7 @@ export default function GuideDetail() {
 
       <Container className="grid gap-12 py-14 lg:grid-cols-[1fr_19rem]">
         <article className="min-w-0">
-          <section aria-labelledby="what" className="border-l-8 pl-5" style={{ borderColor: route.color }}>
+          <section aria-labelledby="what" className="border-l-4 pl-5" style={{ borderColor: route.color }}>
             <h2 id="what" className="text-xl font-bold text-ink">
               What this is
             </h2>
@@ -76,17 +76,18 @@ export default function GuideDetail() {
             </h2>
             {/* The steps are drawn as stops on this guide's route line. */}
             <ol className="relative mt-8">
-              <span aria-hidden="true" className="absolute bottom-6 left-[1.05rem] top-6 w-2" style={{ backgroundColor: route.color }} />
+              <span aria-hidden="true" className="absolute bottom-6 left-[1.3rem] top-6 w-0.5" style={{ backgroundColor: route.color }} />
               {journey.steps.map((step, i) => (
                 <li key={step.title} className="relative flex gap-6 pb-9 last:pb-0">
                   <span
                     aria-hidden="true"
-                    className="relative z-10 grid size-11 shrink-0 place-items-center rounded-full border-[5px] border-ink bg-white text-base font-bold text-ink"
+                    className="relative z-10 grid size-11 shrink-0 place-items-center rounded-full border-2 bg-paper font-serif text-lg font-semibold"
+                    style={{ borderColor: route.color, color: route.color }}
                   >
                     {i + 1}
                   </span>
                   <div className="pt-1.5">
-                    <h3 className="text-xl font-bold text-ink">
+                    <h3 className="text-xl text-ink">
                       <span className="sr-only">Step {i + 1}: </span>
                       {step.title}
                     </h3>
@@ -118,9 +119,9 @@ export default function GuideDetail() {
             </h2>
             <div className="mt-6 space-y-4">
               {journey.scripts.map((s) => (
-                <figure key={s.situation} className="rounded-lg bg-signage p-5">
+                <figure key={s.situation} className="border-l-4 border-ink bg-signage p-5">
                   <figcaption className="text-base font-bold text-muted-foreground">{s.situation}</figcaption>
-                  <blockquote className="mt-1 max-w-2xl text-xl leading-relaxed text-ink">“{s.say}”</blockquote>
+                  <blockquote className="mt-1 max-w-2xl font-serif text-xl leading-relaxed text-ink">“{s.say}”</blockquote>
                 </figure>
               ))}
             </div>
@@ -140,7 +141,7 @@ export default function GuideDetail() {
           </section>
 
           {journey.localNotes && journey.localNotes.length > 0 && (
-            <section aria-labelledby="local" className="mt-14 rounded-lg border-2 border-dashed border-ink p-6">
+            <section aria-labelledby="local" className="mt-14 rounded-lg border border-dashed border-ink p-6">
               <h2 id="local" className="text-xl font-bold text-ink">
                 Houston and Katy notes
               </h2>
@@ -213,7 +214,7 @@ export default function GuideDetail() {
                 <Link to={`/directory?category=${encodeURIComponent(journey.resourceCategory)}`}>Find related resources</Link>
               </Button>
             )}
-            <Link to={`/guides/${next.slug}`} className="border-t-2 border-ink pt-3 text-lg font-bold text-ink underline-offset-4 hover:underline">
+            <Link to={`/guides/${next.slug}`} className="border-t border-ink pt-3 text-lg font-bold text-ink underline-offset-4 hover:underline">
               <span className="block text-base font-normal text-muted-foreground">Next guide</span>
               {next.title}
             </Link>

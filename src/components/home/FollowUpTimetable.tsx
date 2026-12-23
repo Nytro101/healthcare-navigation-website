@@ -6,29 +6,29 @@ import { followUpProtocol } from '@/data/content'
  */
 export function FollowUpTimetable() {
   return (
-    <div className="overflow-hidden rounded-lg border-2 border-ink">
+    <div className="border-y border-ink">
       <table className="w-full border-collapse text-left">
         <caption className="sr-only">CarePath follow-up schedule for each family</caption>
-        <thead className="hidden bg-ink text-white sm:table-header-group">
+        <thead className="hidden border-b border-ink sm:table-header-group">
           <tr>
-            <th scope="col" className="w-40 px-5 py-3 text-base font-bold">
+            <th scope="col" className="w-40 py-3 pr-5 text-base font-bold text-muted-foreground">
               When
             </th>
-            <th scope="col" className="px-5 py-3 text-base font-bold">
+            <th scope="col" className="py-3 text-base font-bold text-muted-foreground">
               What happens
             </th>
           </tr>
         </thead>
         <tbody>
           {followUpProtocol.map((step, i) => (
-            <tr key={step.title} className="block border-t border-border first:border-t-0 sm:table-row sm:first:border-t">
+            <tr key={step.title} className="block border-t border-rule first:border-t-0 sm:table-row sm:first:border-t">
               <th
                 scope="row"
-                className="block bg-signage px-5 pb-1 pt-4 align-top text-lg font-bold text-ink sm:table-cell sm:bg-transparent sm:py-5"
+                className="block pb-1 pt-5 align-top font-serif text-2xl font-semibold text-rubric sm:table-cell sm:py-5 sm:pr-5"
               >
                 {step.when}
               </th>
-              <td className="block px-5 pb-5 pt-1 sm:table-cell sm:py-5">
+              <td className="block pb-5 pt-1 sm:table-cell sm:py-5">
                 <p className="text-lg font-bold text-ink">
                   <span className="sr-only">Step {i + 1}: </span>
                   {step.title}

@@ -26,11 +26,14 @@ export default function About() {
       <section className="py-16">
         <Container>
           <SectionHeading title="What we believe" />
-          <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
-            {values.map((v) => (
-              <div key={v.title} className="border-t-2 border-ink pt-4">
-                <dt className="text-xl font-bold text-ink">{v.title}</dt>
-                <dd className="mt-2 text-lg text-muted-foreground">{v.body}</dd>
+          <dl className="max-w-4xl border-b border-ink">
+            {values.map((v, i) => (
+              <div key={v.title} className="grid grid-cols-[2.5rem_1fr] gap-x-4 border-t border-ink py-5 md:grid-cols-[3rem_15rem_1fr]">
+                <span aria-hidden="true" className="row-span-2 font-serif text-3xl leading-none text-rubric md:row-span-1">
+                  {i + 1}
+                </span>
+                <dt className="font-serif text-xl font-semibold text-ink">{v.title}</dt>
+                <dd className="mt-1 text-lg text-muted-foreground md:mt-0">{v.body}</dd>
               </div>
             ))}
           </dl>

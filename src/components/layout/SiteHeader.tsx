@@ -9,18 +9,18 @@ import { CommandMenu } from './CommandMenu'
 import { Logo } from './Logo'
 import { navItems } from './nav'
 
-/** The current page gets a thick yellow bar under its name, like the line indicator on a station sign. */
+/** The current page is underlined in rubric red, like a marked heading in a printed guide. */
 const linkClass = ({ isActive }: { isActive: boolean }) =>
   cn(
-    'flex h-full items-center border-b-4 px-3 pt-1 text-base font-bold transition-colors',
-    isActive ? 'border-signal text-ink' : 'border-transparent text-ink/80 hover:border-border hover:text-ink',
+    'flex h-full items-center border-b-[3px] px-3 pt-1 text-base font-bold transition-colors',
+    isActive ? 'border-rubric text-ink' : 'border-transparent text-ink/80 hover:border-rule hover:text-ink',
   )
 
 export function SiteHeader() {
   const [searchOpen, setSearchOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-40 border-b-2 border-ink bg-white print:hidden">
+    <header className="sticky top-0 z-40 border-b border-ink bg-paper print:hidden">
       <div className="mx-auto flex h-16 max-w-6xl items-stretch justify-between gap-3 px-4 sm:px-6">
         <div className="flex items-center">
           <Logo />
@@ -38,7 +38,7 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
-            className="flex min-h-11 cursor-pointer items-center gap-2 rounded-md border-2 border-border px-3 text-base font-bold text-ink hover:border-ink"
+            className="flex min-h-11 cursor-pointer items-center gap-2 rounded-sm border border-ink/40 px-3 text-base font-bold text-ink hover:border-ink hover:bg-signage"
           >
             <Search aria-hidden="true" className="size-5" />
             <span className="hidden sm:inline">Search</span>
@@ -71,7 +71,7 @@ export function SiteHeader() {
                       className={({ isActive }) =>
                         cn(
                           'border-l-4 px-4 py-3 text-xl font-bold text-ink hover:bg-signage',
-                          isActive ? 'border-signal bg-signage' : 'border-transparent',
+                          isActive ? 'border-rubric bg-signage' : 'border-transparent',
                         )
                       }
                     >

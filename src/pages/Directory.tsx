@@ -11,7 +11,6 @@ import { Label } from '@/components/ui/label'
 import { NativeSelect } from '@/components/ui/select'
 import { resourceCategories, resources } from '@/data/resources'
 import type { Resource, ResourceCategory } from '@/data/types'
-import { cn } from '@/lib/utils'
 
 const allLanguages = [...new Set(resources.flatMap((r) => r.languages))].sort()
 
@@ -40,13 +39,15 @@ function ResourceCard({ r }: { r: Resource }) {
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.97 }}
       transition={{ duration: 0.2 }}
-      className={cn('flex flex-col rounded-lg border-2 bg-white p-6', isSample ? 'border-dashed border-input' : 'border-ink')}
+      className="flex flex-col border-t border-ink py-6"
     >
-      <div className="flex flex-wrap items-center gap-2">
-        <Badge variant="secondary">{r.category}</Badge>
-        <StatusBadge r={r} />
-      </div>
-      <h3 className="mt-4 text-xl font-bold text-ink">{r.name}</h3>
+      <p className="text-base font-bold text-rubric">{r.category}</p>
+      <h3 className="mt-1 text-2xl text-ink">{r.name}</h3>
+      {!isSample && (
+        <div className="mt-2">
+          <StatusBadge r={r} />
+        </div>
+      )}
       <p className="mt-2 text-muted-foreground">{r.description}</p>
       <dl className="mt-4 grid gap-2 text-base">
         {(
@@ -129,7 +130,7 @@ export default function Directory() {
 
       <Container className="py-12">
         {verifiedCount === 0 && (
-          <div className="mb-8 flex gap-3 rounded-md border-l-8 border-signal bg-signage p-5 text-ink">
+          <div className="mb-8 flex gap-3 rounded-md border-l-4 border-rubric bg-signage p-5 text-ink">
             <AlertTriangle aria-hidden="true" className="mt-0.5 size-6 shrink-0" />
             <div>
               <p className="text-lg font-bold">These are sample entries, not real organizations.</p>
@@ -145,7 +146,7 @@ export default function Directory() {
           </div>
         )}
 
-        <div className="grid gap-4 rounded-lg border-2 border-ink bg-white p-5 md:grid-cols-[1.5fr_1fr_1fr] md:items-end">
+        <div className="grid gap-4 border-y border-ink py-6 md:grid-cols-[1.5fr_1fr_1fr] md:items-end">
           <div className="space-y-2">
             <Label htmlFor="dir-search">Search</Label>
             <div className="relative">
@@ -180,23 +181,6 @@ export default function Directory() {
           </div>
         </div>
 
-        <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Quick filter by type">
-          {resourceCategories.map((c) => (
-            <button
-              key={c}
-              type="button"
-              aria-pressed={category === c}
-              onClick={() => setCategory(category === c ? '' : c)}
-              className={cn(
-                'min-h-11 cursor-pointer rounded-md border-2 px-4 text-base font-bold',
-                category === c ? 'border-ink bg-ink text-white' : 'border-border bg-white hover:border-ink',
-              )}
-            >
-              {c}
-            </button>
-          ))}
-        </div>
-
         <div className="mt-8 flex items-center justify-between gap-4">
           <p aria-live="polite" className="text-lg font-semibold">
             {results.length} {results.length === 1 ? 'result' : 'results'}
@@ -216,7 +200,7 @@ export default function Directory() {
           )}
         </div>
 
-        <ul className="mt-4 grid gap-5 md:grid-cols-2">
+        <ul className="mt-4 grid gap-x-12 border-b border-ink md:grid-cols-2">
           <AnimatePresence mode="popLayout">
             {results.map((r) => (
               <ResourceCard key={r.id} r={r} />

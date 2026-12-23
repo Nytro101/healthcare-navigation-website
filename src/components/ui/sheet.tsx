@@ -21,7 +21,7 @@ function SheetContent({
       <DialogPrimitive.Overlay className="fixed inset-0 z-50 animate-[fade-in_200ms_ease-out] bg-ink/60" />
       <DialogPrimitive.Content
         className={cn(
-          'fixed inset-y-0 right-0 z-50 flex w-[min(22rem,88vw)] animate-[sheet-in_250ms_ease-out] flex-col gap-4 border-l-8 border-signal bg-white p-6',
+          'fixed inset-y-0 right-0 z-50 flex w-[min(22rem,88vw)] animate-[sheet-in_250ms_ease-out] flex-col gap-4 border-l-4 border-rubric bg-paper p-6',
           className,
         )}
         {...props}

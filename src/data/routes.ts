@@ -6,12 +6,12 @@ import { Hospital, Languages, MonitorSmartphone, PhoneCall, ReceiptText, Route, 
  * New guides fall back to `defaultRoute`.
  */
 export const routes: Record<string, { color: string; text: string; icon: LucideIcon }> = {
-  referral: { color: '#1f5fad', text: '#ffffff', icon: Route },
-  'medical-bill': { color: '#1a6e44', text: '#ffffff', icon: ReceiptText },
-  interpreter: { color: '#f2b41b', text: '#14213d', icon: Languages },
-  'where-to-go': { color: '#5b3a8c', text: '#ffffff', icon: Hospital },
-  'talking-with-staff': { color: '#0f6b78', text: '#ffffff', icon: PhoneCall },
-  'patient-portal': { color: '#14213d', text: '#ffffff', icon: MonitorSmartphone },
+  referral: { color: '#8c2a1b', text: '#ffffff', icon: Route },
+  'medical-bill': { color: '#8c2a1b', text: '#ffffff', icon: ReceiptText },
+  interpreter: { color: '#8c2a1b', text: '#ffffff', icon: Languages },
+  'where-to-go': { color: '#8c2a1b', text: '#ffffff', icon: Hospital },
+  'talking-with-staff': { color: '#8c2a1b', text: '#ffffff', icon: PhoneCall },
+  'patient-portal': { color: '#8c2a1b', text: '#ffffff', icon: MonitorSmartphone },
 }
 
-export const defaultRoute = { color: '#14213d', text: '#ffffff', icon: Route }
+export const defaultRoute = { color: '#8c2a1b', text: '#ffffff', icon: Route }

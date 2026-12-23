@@ -35,7 +35,7 @@ export default function Guides() {
 
       <section className="py-16">
         <Container>
-          <ul className="grid gap-x-10 border-b-2 border-ink md:grid-cols-2">
+          <ul className="grid gap-x-10 border-b border-ink md:grid-cols-2">
             {journeys.map((j) => (
               <li key={j.slug}>
                 <JourneyCard journey={j} />
@@ -70,7 +70,7 @@ export default function Guides() {
           </p>
           <dl className="grid gap-x-10 md:grid-cols-2">
             {terms.map((t) => (
-              <div key={t.id} id={`term-${t.id}`} className={cn('border-t-2 border-ink py-5', t.id === term && 'border-l-8 border-l-signal bg-white pl-4')}>
+              <div key={t.id} id={`term-${t.id}`} className={cn('border-t border-ink py-5', t.id === term && 'border-l-4 border-l-rubric bg-card pl-4')}>
                 <dt className="text-xl font-bold text-ink">{t.term}</dt>
                 <dd className="mt-1 text-lg text-foreground/90">{t.definition}</dd>
               </div>

@@ -9,12 +9,12 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-ink text-white hover:bg-[#22325a]',
+        default: 'bg-ink text-white hover:bg-[#3a352e]',
         /** Yellow "signal" button. Use on ink backgrounds or for the single main action on a page. */
-        signal: 'bg-signal text-ink hover:bg-[#f7c64a]',
-        outline: 'border-2 border-ink bg-white text-ink hover:bg-signage',
-        'outline-light': 'border-2 border-white bg-transparent text-white hover:bg-white hover:text-ink',
-        secondary: 'bg-signage text-ink hover:bg-[#dde1e5]',
+        signal: 'bg-signal text-ink hover:bg-[#e8cb5f]',
+        outline: 'border-2 border-ink bg-card text-ink hover:bg-signage',
+        'outline-light': 'border-2 border-white bg-transparent text-white hover:bg-card hover:text-ink',
+        secondary: 'bg-signage text-ink hover:bg-[#e2d8c3]',
         ghost: 'text-ink hover:bg-signage',
         link: 'text-route-blue underline underline-offset-4 decoration-2 hover:decoration-[3px]',
       },

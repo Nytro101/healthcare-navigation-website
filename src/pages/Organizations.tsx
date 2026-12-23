@@ -47,9 +47,9 @@ export default function Organizations() {
         crumb="For community organizations"
         title="When your clients get a referral, we help make sure it becomes an appointment."
         intro="CarePath adds supervised student follow-up to programs that already help families. We don’t replace your navigators or caseworkers. We help close the loop they don’t have time to close."
-        stripe="var(--route-blue)"
+        stripe="var(--rubric)"
       >
-        <Button asChild variant="signal" size="lg" className="mt-8">
+        <Button asChild size="lg" className="mt-8">
           <Link to="/contact">Start a conversation</Link>
         </Button>
       </PageHero>
@@ -57,11 +57,14 @@ export default function Organizations() {
       <section className="py-16">
         <Container>
           <SectionHeading title="What we offer" />
-          <dl className="grid gap-8 md:grid-cols-3">
-            {offer.map(({ title, body }) => (
-              <div key={title} className="border-t-4 border-route-blue pt-4">
-                <dt className="text-xl font-bold text-ink">{title}</dt>
-                <dd className="mt-2 text-lg text-muted-foreground">{body}</dd>
+          <dl className="max-w-3xl border-b border-ink">
+            {offer.map(({ title, body }, i) => (
+              <div key={title} className="grid grid-cols-[2.5rem_1fr] gap-x-4 border-t border-ink py-5 sm:grid-cols-[3rem_12rem_1fr]">
+                <span aria-hidden="true" className="row-span-2 font-serif text-3xl leading-none text-rubric sm:row-span-1">
+                  {i + 1}
+                </span>
+                <dt className="font-serif text-xl font-semibold text-ink">{title}</dt>
+                <dd className="mt-1 text-lg text-muted-foreground sm:mt-0">{body}</dd>
               </div>
             ))}
           </dl>
@@ -91,18 +94,18 @@ export default function Organizations() {
           <div>
             <h2 className="text-3xl font-bold text-ink">Safeguards</h2>
             <div className="mt-5">
-              <Checklist items={safeguards} mark="bg-route-blue" />
+              <Checklist items={safeguards} mark="bg-ink" />
             </div>
           </div>
         </Container>
       </section>
 
-      <section className="border-t-2 border-ink py-16">
+      <section className="border-t border-ink py-16">
         <Container className="grid gap-12 lg:grid-cols-2">
           <div>
             <h2 className="text-3xl font-bold text-ink">What we’d ask of a partner</h2>
             <div className="mt-5">
-              <Checklist items={asks} mark="bg-signal" />
+              <Checklist items={asks} mark="bg-rubric" />
             </div>
             <Button asChild size="lg" className="mt-8">
               <Link to="/contact">Contact us</Link>
