@@ -8,15 +8,15 @@ import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
 const C = {
-  ink: '#3d2f29',
-  cream: '#fffaf3',
-  shadow: '#e8dfd2',
-  terracotta: '#b96c55',
-  sage: '#6f947a',
-  amber: '#d9a25f',
-  blush: '#f1e0d6',
-  sageSoft: '#e3ebe1',
-  amberSoft: '#f6e6cc',
+  ink: '#12343b',
+  cream: '#ffffff',
+  shadow: '#dfe8e6',
+  terracotta: '#ef7d5a',
+  sage: '#2e8b84',
+  amber: '#f2b134',
+  blush: '#fde5dc',
+  sageSoft: '#daeeeb',
+  amberSoft: '#fcefcc',
   skin1: '#e2c2a2',
   skin2: '#c99a76',
   skin3: '#8d5f43',
@@ -113,7 +113,7 @@ export function HelperFace({ className }: { className?: string }) {
 function Spot({ bg, className, children }: { bg: string; className?: string; children: ReactNode }) {
   return (
     <Svg viewBox="0 0 96 96" className={cn('size-20', className)}>
-      <circle cx="48" cy="48" r="44" fill={bg} />
+      <rect x="4" y="4" width="88" height="88" rx="28" fill={bg} />
       {children}
     </Svg>
   )
@@ -269,27 +269,17 @@ export function GuideSpot({ slug, className }: { slug: string; className?: strin
   return <S className={className} />
 }
 
-/** Hand-drawn wavy vertical or horizontal rule. */
+/** A dotted path line (vertical or horizontal) that links steps together. */
 export function WavyLine({ className, vertical = false }: { className?: string; vertical?: boolean }) {
-  return vertical ? (
-    <svg aria-hidden="true" viewBox="0 0 20 400" preserveAspectRatio="none" className={className}>
+  return (
+    <svg aria-hidden="true" viewBox={vertical ? '0 0 20 400' : '0 0 400 20'} preserveAspectRatio="none" className={className}>
       <path
-        d="M10 0 C18 25 2 25 10 50 S18 75 10 100 S2 125 10 150 S18 175 10 200 S2 225 10 250 S18 275 10 300 S2 325 10 350 S18 375 10 400"
+        d={vertical ? 'M10 0 V400' : 'M0 10 H400'}
         stroke="currentColor"
-        strokeWidth="2"
-        fill="none"
+        strokeWidth="3"
+        strokeDasharray="2 10"
         strokeLinecap="round"
-        vectorEffect="non-scaling-stroke"
-      />
-    </svg>
-  ) : (
-    <svg aria-hidden="true" viewBox="0 0 400 20" preserveAspectRatio="none" className={className}>
-      <path
-        d="M0 10 C25 2 25 18 50 10 S75 2 100 10 S125 18 150 10 S175 2 200 10 S225 18 250 10 S275 2 300 10 S325 18 350 10 S375 2 400 10"
-        stroke="currentColor"
-        strokeWidth="2"
         fill="none"
-        strokeLinecap="round"
         vectorEffect="non-scaling-stroke"
       />
     </svg>

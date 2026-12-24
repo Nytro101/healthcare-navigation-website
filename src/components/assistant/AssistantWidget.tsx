@@ -148,9 +148,9 @@ export function AssistantWidget() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
-            className="fixed bottom-4 right-4 z-40 flex cursor-pointer items-center gap-2.5 rounded-full border-[1.5px] border-ink bg-card py-1.5 pl-1.5 pr-5 font-semibold text-ink shadow-[0_3px_0_var(--ink)] hover:-translate-y-0.5 sm:bottom-6 sm:right-6"
+            className="fixed bottom-4 right-4 z-40 flex cursor-pointer items-center gap-2.5 rounded-2xl bg-ink py-1.5 pl-1.5 pr-5 font-semibold text-card shadow-[0_10px_30px_rgba(18,52,59,0.25)] hover:-translate-y-0.5 sm:bottom-6 sm:right-6"
           >
-            <HelperFace className="size-10" />
+            <HelperFace className="size-10 rounded-xl bg-card" />
             {t.launcher}
           </motion.button>
         )}
@@ -167,9 +167,9 @@ export function AssistantWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.97 }}
             transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-            className="paper-card fixed inset-x-3 bottom-3 z-50 flex max-h-[min(36rem,calc(100svh-1.5rem))] flex-col overflow-hidden sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[24rem]"
+            className="paper-card shadow-[0_16px_48px_rgba(18,52,59,0.22)] fixed inset-x-3 bottom-3 z-50 flex max-h-[min(36rem,calc(100svh-1.5rem))] flex-col overflow-hidden sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[24rem]"
           >
-            <header className="flex items-center gap-3 border-b-[1.5px] border-ink bg-sage-soft px-4 py-3">
+            <header className="flex items-center gap-3 border-b border-border bg-sage-soft px-4 py-3">
               <HelperFace className="size-11 shrink-0" />
               <div className="min-w-0 flex-1">
                 <h2 id="assistant-title" className="text-xl leading-tight">

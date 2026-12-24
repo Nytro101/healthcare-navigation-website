@@ -166,7 +166,7 @@ export default function GuideDetail() {
             <CopyButton text={journeyAsText(journey, t)} label={t.copyShare} />
           </div>
         </div>
-        <div className="hidden size-64 place-items-center rounded-full border-[1.5px] border-ink bg-card shadow-[5px_5px_0_-1.5px_var(--background),5px_5px_0_0_var(--shadow-line)] lg:grid print:hidden">
+        <div className="hidden size-64 place-items-center rounded-[48px] bg-secondary lg:grid print:hidden">
           <GuideSpot slug={journey.slug} className="size-48" />
         </div>
       </Container>
@@ -212,7 +212,7 @@ export default function GuideDetail() {
                   <div className="paper-card flex h-full gap-4 p-5 sm:p-6">
                     <span
                       aria-hidden="true"
-                      className="grid size-12 shrink-0 place-items-center rounded-full bg-terracotta font-serif text-xl text-card"
+                      className="grid size-12 shrink-0 place-items-center rounded-full bg-terracotta font-serif text-xl font-bold text-ink"
                     >
                       {i + 1}
                     </span>
@@ -264,8 +264,8 @@ export default function GuideDetail() {
                   <Phone aria-hidden="true" className="size-4" />
                   {s.situation}
                 </figcaption>
-                <div className="relative rounded-[24px] rounded-bl-md border-[1.5px] border-ink bg-card p-5 pr-5 sm:p-6">
-                  <blockquote className="font-serif text-[1.3rem] italic leading-relaxed text-ink">“{s.say}”</blockquote>
+                <div className="relative rounded-[24px] rounded-bl-md bg-sage-soft p-5 pr-5 sm:p-6">
+                  <blockquote className="text-[1.2rem] font-medium leading-relaxed text-ink">“{s.say}”</blockquote>
                   <div className="mt-4">
                     <CopyButton text={s.say} label={t.copyLine} />
                   </div>

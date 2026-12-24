@@ -83,15 +83,16 @@ src/
 
 ### Design rules
 
-The look is from the same family as Health Decoded: warm paper, brown ink, soft illustrations.
-Less text, more pictures.
+CarePath's look is "wayfinding": a calm, clear path from referral to visit. Less text, more pictures.
 
-- **Type:** Fraunces (light serif) for headings, quotes and captions; Inter for everything people read.
-- **Colours:** cream `#F7F2EA`, card `#FFFAF3`, ink `#3D2F29`, terracotta `#B96C55`, sage `#6F947A`, amber.
-  Use the `-soft` tints for panels and the `-text` shades for coloured text (they pass contrast). No gradients.
-- **Shapes:** rounded cards with an ink outline and a second offset outline (`paper-card`), pill chips,
-  dark buttons with a pressed edge. Section titles get a thick ink underline (`title-rule`); big sections are
-  separated by the woven `Lattice` band.
+- **Type:** Bricolage Grotesque (bold) for headings and card titles; Figtree for everything people read.
+- **Colours:** mist `#F2F6F4`, white cards, deep teal ink `#12343B`, marigold `#F2B134`, teal `#2E8B84`,
+  coral `#EF7D5A`. Use the `-soft` tints for panels and the `-text` shades for coloured text (they pass contrast).
+  Marigold, teal and coral are fills only, with ink text on them. No gradients.
+  (In the code the tokens keep older names: `terracotta` is marigold, `sage` is teal, `amber` is coral.)
+- **Shapes:** white cards with a hairline edge and big rounded corners (`paper-card`); pictures sit on rounded
+  squares. Section titles get a marigold highlighter stroke (`title-rule`). Big sections are separated by a dotted
+  path with stops (`Lattice`), and steps are joined by the same dotted path.
 - **Text budget:** one-line intros. A card has a picture, a title and at most one sentence. Longer detail goes in
   a fold (`<details>`) that opens by itself when printed.
 - **Pictures:** draw new ones in `illustrations.tsx` using the same palette and 2.5px ink lines. No stock photos.

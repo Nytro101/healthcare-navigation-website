@@ -14,7 +14,7 @@ export function GuideCard({ journey, showSummary = false }: { journey: Journey; 
       to={`/guides/${journey.slug}`}
       className="paper-card group flex h-full flex-row overflow-hidden transition-transform hover:-translate-y-1 sm:flex-col"
     >
-      <span className="grid shrink-0 place-items-center border-r-[1.5px] border-ink bg-background px-3 sm:border-b-[1.5px] sm:border-r-0 sm:py-6">
+      <span className="grid shrink-0 place-items-center bg-secondary px-3 sm:py-6">
         <GuideSpot slug={journey.slug} className="size-16 transition-transform group-hover:scale-105 sm:size-24" />
       </span>
       <span className="flex flex-1 flex-col p-5">

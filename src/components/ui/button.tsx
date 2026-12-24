@@ -5,14 +5,14 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 text-center rounded-2xl font-semibold transition-[transform,background-color,box-shadow] disabled:pointer-events-none disabled:opacity-60 [&_svg]:pointer-events-none [&_svg]:size-5 [&_svg]:shrink-0 cursor-pointer active:translate-y-px',
+  'inline-flex items-center justify-center gap-2 text-center rounded-xl font-semibold transition-[transform,background-color,box-shadow] disabled:pointer-events-none disabled:opacity-60 [&_svg]:pointer-events-none [&_svg]:size-5 [&_svg]:shrink-0 cursor-pointer ',
   {
     variants: {
       variant: {
         /** Dark brown with a pressed-edge shadow, like Health Decoded's main buttons. */
-        default: 'bg-ink text-card shadow-[0_3px_0_#1f1612] hover:-translate-y-px hover:bg-[#4a3a33]',
-        signal: 'bg-terracotta text-card shadow-[0_3px_0_#8a4a38] hover:-translate-y-px',
-        outline: 'border-[1.5px] border-ink bg-card text-ink shadow-[0_3px_0_var(--shadow-line)] hover:-translate-y-px hover:bg-secondary',
+        default: 'bg-ink text-card hover:bg-[#1d4851]',
+        signal: 'bg-terracotta text-ink hover:bg-[#f5c156]',
+        outline: 'border-[1.5px] border-ink/25 bg-card text-ink hover:border-ink',
         'outline-light': 'border-[1.5px] border-card bg-transparent text-card hover:bg-card hover:text-ink',
         secondary: 'bg-secondary text-ink hover:bg-[#e6dccd]',
         ghost: 'text-ink hover:bg-secondary',

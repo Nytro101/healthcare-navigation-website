@@ -134,10 +134,10 @@ export default function Home() {
             </div>
           </div>
           <figure className="mx-auto w-full max-w-[34rem]">
-            <div className="paper-card px-4 pt-6">
+            <div className="rounded-[40px] bg-sage-soft px-4 pt-6">
               <FamilyScene className="w-full" />
             </div>
-            <figcaption className="mt-5 text-center font-serif text-[1.35rem] italic leading-snug text-ink">
+            <figcaption className="mt-5 text-center font-serif text-[1.3rem] font-semibold leading-snug text-ink">
               {t.caption[0]},
               <br />
               <span className="wavy">{t.caption[1]}</span>
@@ -153,15 +153,15 @@ export default function Home() {
         <Container>
           <SectionTitle id="how-title" title={t.howTitle} center />
           <ol className="relative grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-            <WavyLine className="pointer-events-none absolute left-[12%] right-[12%] top-16 hidden h-5 text-shadow-line lg:block" />
+            <WavyLine className="pointer-events-none absolute left-[12%] right-[12%] top-16 hidden h-5 text-sage lg:block" />
             {t.how.map((step, i) => {
               const Art = howArt[i]
               return (
                 <li key={step.title}>
                   <Reveal delay={i * 0.08} className="relative flex flex-col items-center text-center">
-                    <span className="relative grid size-32 place-items-center rounded-full border-[1.5px] border-ink bg-card">
+                    <span className="relative grid size-32 place-items-center rounded-[36px] bg-card border border-border">
                       <Art className="size-24" />
-                      <span className="absolute -right-1 -top-1 grid size-9 place-items-center rounded-full bg-ink font-serif text-lg text-card">
+                      <span className="absolute -right-1 -top-1 grid size-9 place-items-center rounded-full bg-terracotta font-serif text-lg font-bold text-ink">
                         {i + 1}
                       </span>
                     </span>
@@ -207,7 +207,7 @@ export default function Home() {
           <Container>
             <Reveal>
               <div className="paper-card flex flex-col items-center gap-5 p-6 text-center sm:flex-row sm:p-8 sm:text-left">
-                <HelperFace className="size-24 shrink-0 rounded-full border-[1.5px] border-ink" />
+                <HelperFace className="size-24 shrink-0 rounded-full bg-sage-soft" />
                 <div className="flex-1">
                   <h2 className="text-[2rem] leading-tight">{t.askTitle2}</h2>
                   <p className="mt-1 text-lg text-muted-foreground">{t.askLine}</p>
@@ -229,10 +229,10 @@ export default function Home() {
             { Art: SpotHands, title: t.helpTitle, line: t.helpLine, link: t.helpLink, to: '/get-involved' },
           ].map(({ Art, title, line, link, to }, i) => (
             <Reveal key={to} delay={i * 0.08} className="h-full">
-              <Link to={to} className="paper-card group flex h-full items-center gap-5 p-6 transition-transform hover:-translate-y-1">
-                <Art className="size-24 shrink-0" />
-                <span>
-                  <span className="block font-serif text-[1.6rem] leading-tight text-ink">{title}</span>
+              <Link to={to} className="paper-card group flex h-full items-center gap-4 p-5 sm:gap-5 sm:p-6 transition-transform hover:-translate-y-1">
+                <Art className="size-16 shrink-0 sm:size-24" />
+                <span className="min-w-0">
+                  <span className="block font-serif text-[1.45rem] leading-tight text-ink sm:text-[1.6rem]">{title}</span>
                   <span className="mt-1 block text-muted-foreground">{line}</span>
                   <span className="mt-3 inline-flex items-center gap-1 font-semibold text-ink underline decoration-shadow-line underline-offset-4 group-hover:decoration-ink">
                     {link} <ArrowUpRight aria-hidden="true" className="size-4" />
