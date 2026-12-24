@@ -46,58 +46,62 @@ npm run lint      # check for common mistakes
 
 ```
 src/
-  config/site.ts          ← contact email, emergency text, region. START HERE.
+  config/site.ts          ← contact email, emergency text, region, chat helper settings. START HERE.
+  i18n/                   ← languages
+    lang.tsx              ← English/Spanish switch (remembers the choice; ?lang=es also works)
+    ui.ts                 ← header, footer, menu and button words in both languages
   data/                   ← all the words on the site live here
+    index.ts              ← useContent(): gives pages the content in the current language
     journeys.ts           ← step-by-step guides (referral, bills, interpreter, …)
     topics.ts             ← Quick Guide topics and questions
     glossary.ts           ← plain-language definitions
     resources.json        ← resource directory listings
-    content.ts            ← status board, follow-up protocol, volunteer roles and limits
-    barriers.ts           ← barrier categories (and research percentages, once sourced)
+    content.ts            ← status board, follow-up plan, volunteer roles and limits
+    es/                   ← Spanish versions of the files above (DRAFT, see "Translation")
     types.ts              ← the "shape" of each kind of content
-  pages/                  ← one file per page
-  components/             ← reusable pieces (QuickGuide, ContactForm, …)
+  assistant/              ← the "Ask CarePath" chat helper (see "Chat helper" below)
+  pages/                  ← one file per page; short page words sit at the top of each file in both languages
+  components/
+    illustrations.tsx     ← all drawings (family scene, spot pictures), hand-made SVG
+    assistant/            ← the chat panel and its launcher button
     ui/                   ← shadcn/ui components (Button, Card, Tabs, Dialog, …)
-    layout/               ← floating header, search (Ctrl/⌘ + K), footer, emergency bar
-    home/                 ← home page pieces (RouteMap, FollowUpTimetable)
-  data/routes.ts          ← each guide's route colour and icon
-  index.css               ← colors, fonts, print styles
+    layout/               ← header, language button, search (Ctrl/⌘ + K), footer, emergency bar
+  index.css               ← colours, fonts, paper-card style, print styles
 ```
 
 ### Common edits
 
-- **Change wording:** edit the files in `src/data/`. You rarely need to touch the pages.
-- **Add a guide:** add an object to `journeys` in `src/data/journeys.ts`. TypeScript will tell you if a field is missing.
-  It shows up automatically on the home page and on `/guides`.
-- **Add a directory listing:** add an entry to `src/data/resources.json` (see "Verifying resources" below).
+- **Change wording:** edit the files in `src/data/` (and `src/data/es/` for Spanish). Short page words are in a
+  `copy` object at the top of each page, with an `en` and an `es` version. TypeScript fails the build if the
+  Spanish version is missing a line the English one has.
+- **Add a guide:** add an object to `journeys` in `src/data/journeys.ts` and the same slug to
+  `src/data/es/journeys.ts`. Give it a picture in `guideSpots` in `illustrations.tsx`.
+- **Add a directory listing:** add an entry to `src/data/resources.json` (see "Verifying resources" below), and
+  its Spanish wording to `resourceText` in `src/data/es/resources.ts`.
 - **Set the contact email:** set `contactEmail` in `src/config/site.ts`. Forms switch from "demo" to opening the
   visitor's own email app. Only do this once someone has agreed to check that inbox.
 
 ### Design rules
 
-The site is set like a printed handbook for families: paper, ink, numbered chapters, ruled lines.
-It should look like something a person designed and printed, not a website template.
+The look is from the same family as Health Decoded: warm paper, brown ink, soft illustrations.
+Less text, more pictures.
 
-- **Two typefaces:** Source Serif 4 for headings and numbers; Atkinson Hyperlegible Next (made by the
-  Braille Institute for low-vision readers) for everything people read.
-- **Colours:** paper `#F7F3EA`, ink `#1D1B18`, one accent, rubric red `#8C2A1B` (headings numbers, links,
-  warnings), darker paper `#ECE4D3` for set-apart sections. Highlighter `#F0D77A` is a fill only.
-  No gradients, glows, blur or shadows. Every guide uses the same accent (`src/data/routes.ts`).
-- **Shapes:** square corners, hairline and double rules instead of boxes. No pill shapes, no card grids.
-  Circles only for route stops and status markers.
-- **Layout:** pages open with a plain title block (where you are, serif title, intro, rule). The home page
-  is a title page with a table of contents, then numbered chapters. Lists of things (offers, roles,
-  values) are numbered rows, not icon cards.
-- **Motion:** one animated moment (the route line on the home page). Everything else moves only when the
-  visitor does something.
-- **Words:** sentence case, no ALL-CAPS labels, no arrows or "·" in text, no made-up statistics, no
-  "Get in touch" style filler. Links and buttons say exactly what happens.
+- **Type:** Fraunces (light serif) for headings, quotes and captions; Inter for everything people read.
+- **Colours:** cream `#F7F2EA`, card `#FFFAF3`, ink `#3D2F29`, terracotta `#B96C55`, sage `#6F947A`, amber.
+  Use the `-soft` tints for panels and the `-text` shades for coloured text (they pass contrast). No gradients.
+- **Shapes:** rounded cards with an ink outline and a second offset outline (`paper-card`), pill chips,
+  dark buttons with a pressed edge. Section titles get a thick ink underline (`title-rule`); big sections are
+  separated by the woven `Lattice` band.
+- **Text budget:** one-line intros. A card has a picture, a title and at most one sentence. Longer detail goes in
+  a fold (`<details>`) that opens by itself when printed.
+- **Pictures:** draw new ones in `illustrations.tsx` using the same palette and 2.5px ink lines. No stock photos.
+- **Motion:** cards rise gently into view once (`Reveal`). Reduced-motion settings turn this off.
 
 ### Accessibility rules (please keep these)
 
 - Body text is 17px; nothing smaller than 14px.
 - All text meets WCAG AA contrast (4.5:1). Use `text-muted-foreground` for grey text on light backgrounds,
-  and `text-brand-mint` **only** on the dark navy background.
+  and `text-terracotta-text` / `text-sage-text` for coloured text.
 - Decorative icons get `aria-hidden="true"`.
 - The emergency bar (`EmergencyBar.tsx`) appears on every page. Do not remove it.
 
@@ -108,8 +112,46 @@ It should look like something a person designed and printed, not a website templ
 - Houston/Harris County/Fort Bend facts go in a guide's `localNotes` with `verified: false` until confirmed with the
   organization. Unverified notes are shown with a warning.
 - Have a qualified adult advisor review guide changes before publishing.
-- Do not publish translations until a qualified translator has reviewed them.
 - Do not publish research percentages (`barriers.ts`) without naming the source.
+
+## Translation (Spanish)
+
+The whole site is in English and Spanish. The language button is in the header, and the choice is
+remembered on that device. A link with `?lang=es` opens the site in Spanish.
+
+**The Spanish text is a draft.** It was written to match the English and has not yet been checked by a qualified
+translator. The footer says so on every page. Before telling families the Spanish pages are ready:
+
+1. A qualified translator reviews everything in `src/data/es/`, `src/i18n/ui.ts` and the `es` copy in each page.
+2. A second qualified person checks the guides and call scripts.
+3. Then remove the "draft" wording from `footer.translationText` in `src/i18n/ui.ts`.
+
+## Chat helper ("Ask CarePath")
+
+The floating "Ask CarePath" button opens a small chat panel. **Right now it is not an AI.** It searches the
+site's own guides, words and topics on the visitor's device and links to the best match. Nothing leaves the browser.
+
+It is built so a real AI can be plugged in later without touching the pages:
+
+- `src/assistant/types.ts` defines an adapter: `reply({ messages, lang, page })` returns `{ text, links }`.
+- `adapters/local.ts` is today's offline search. `adapters/http.ts` talks to your own server.
+- `src/assistant/safety.ts` runs **before** any adapter, in the browser: emergency or crisis words get a fixed
+  911/988 reply, and messages that look like birth dates, ID numbers, emails or phone numbers are blocked and
+  never kept. Keep these checks even after adding an AI.
+- `src/assistant/systemPrompt.ts` holds the rules a future AI must follow (nonmedical, plain language, link to
+  guides, hand off emergencies). Use it on the server.
+
+**To switch to an AI later:** build a small server endpoint (for example a serverless function) that accepts
+`POST { messages, lang, page }`, calls your AI provider with the system prompt above, and returns
+`{ "reply": "…", "links": [{ "label": "…", "to": "/guides/referral" }] }`. Then set in `src/config/site.ts`:
+
+```ts
+assistant: { enabled: true, mode: 'remote', endpoint: 'https://your-server.example/api/ask' }
+```
+
+**Never put an AI API key in this website's code.** Everything here is public. The key lives only on the server.
+Have an adult advisor review the system prompt and test it before turning it on. Set `enabled: false` to hide
+the helper completely.
 
 ## Verifying resources
 

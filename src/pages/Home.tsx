@@ -1,168 +1,248 @@
+import { ArrowUpRight, ShieldCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
-import { FollowUpTimetable } from '@/components/home/FollowUpTimetable'
-import { RouteMap } from '@/components/home/RouteMap'
-import { JourneyCard } from '@/components/JourneyCard'
+import { useAssistant } from '@/assistant/context'
+import { GuideCard } from '@/components/GuideCard'
+import {
+  FamilyScene,
+  HelperFace,
+  SpotCalendar,
+  SpotClipboard,
+  SpotHands,
+  SpotHeart,
+  SpotPhone,
+  SpotReferral,
+  WavyLine,
+} from '@/components/illustrations'
 import { QuickGuide } from '@/components/QuickGuide'
-import { StatusBoard, WhatWeDontDo } from '@/components/StatusBoard'
-import { Chapter, Container } from '@/components/section'
-import { journeys } from '@/data/journeys'
-import { defaultRoute, routes } from '@/data/routes'
+import { Reveal } from '@/components/Reveal'
+import { Container, Lattice, SectionTitle } from '@/components/section'
+import { Button } from '@/components/ui/button'
+import { site } from '@/config/site'
+import { useContent } from '@/data'
+import { useCopy, type Localized } from '@/i18n/lang'
 
-/** The parts of this page, listed in the contents at the top. */
-const parts = [
-  { no: '1', id: 'schedule', title: 'The follow-up schedule' },
-  { no: '2', id: 'before-you-call', title: 'Know what to ask before you call' },
-  { no: '3', id: 'guides', title: 'Step-by-step guides' },
-  { no: '4', id: 'status', title: 'What exists today' },
-  { no: '5', id: 'organizations', title: 'A note for community organizations' },
-]
+interface HomeCopy {
+  pilot: string
+  title: string
+  lead: string
+  findGuide: string
+  forOrgs: string
+  caption: [string, string]
+  howTitle: string
+  how: { title: string; line: string }[]
+  guidesTitle: string
+  guidesIntro: string
+  askTitle: string
+  askIntro: string
+  askTitle2: string
+  askLine: string
+  askButton: string
+  orgsTitle: string
+  orgsLine: string
+  orgsLink: string
+  helpTitle: string
+  helpLine: string
+  helpLink: string
+}
 
-const linkClass = 'font-bold text-ink underline decoration-rubric decoration-2 underline-offset-4 hover:decoration-ink'
+const copy: Localized<HomeCopy> = {
+  en: {
+    pilot: 'Student-led pilot in Houston and Katy',
+    title: 'From referral to a real appointment.',
+    lead: 'After a doctor refers you, we check in until the visit really happens.',
+    findGuide: 'Find your guide',
+    forOrgs: 'For organizations',
+    caption: ['We stay with you', 'until the visit happens.'],
+    howTitle: 'How it works',
+    how: [
+      { title: 'You get a referral', line: 'Your doctor sends you to a specialist.' },
+      { title: 'We check in', line: 'A quick call on day 2 and day 7.' },
+      { title: 'The visit is booked', line: 'With an interpreter or ride if needed.' },
+      { title: 'You get care', line: 'We only count it when the visit happens.' },
+    ],
+    guidesTitle: 'Guides',
+    guidesIntro: 'Short steps, and the words to say on the phone.',
+    askTitle: 'Know what to ask',
+    askIntro: 'Pick a topic and get questions to bring to your next call.',
+    askTitle2: 'Ask CarePath',
+    askLine: 'A helper that finds the right guide for your question, in English or Spanish.',
+    askButton: 'Ask a question',
+    orgsTitle: 'For community organizations',
+    orgsLine: 'We add follow-up for your clients’ referrals. Your staff stays in charge.',
+    orgsLink: 'How a partnership works',
+    helpTitle: 'Want to help?',
+    helpLine: 'Students and adult advisors, supervised and trained.',
+    helpLink: 'Ways to get involved',
+  },
+  es: {
+    pilot: 'Piloto estudiantil en Houston y Katy',
+    title: 'De la referencia a una cita de verdad.',
+    lead: 'Después de que su médico lo refiere, lo acompañamos hasta que la cita de verdad ocurra.',
+    findGuide: 'Buscar su guía',
+    forOrgs: 'Para organizaciones',
+    caption: ['Lo acompañamos', 'hasta que llegue a su cita.'],
+    howTitle: 'Cómo funciona',
+    how: [
+      { title: 'Recibe una referencia', line: 'Su médico lo envía a un especialista.' },
+      { title: 'Le damos seguimiento', line: 'Una llamada corta el día 2 y el día 7.' },
+      { title: 'Se hace la cita', line: 'Con intérprete o transporte si lo necesita.' },
+      { title: 'Recibe atención', line: 'Solo cuenta cuando la cita de verdad ocurre.' },
+    ],
+    guidesTitle: 'Guías',
+    guidesIntro: 'Pasos cortos y las palabras para decir por teléfono.',
+    askTitle: 'Sepa qué preguntar',
+    askIntro: 'Elija un tema y reciba preguntas para su próxima llamada.',
+    askTitle2: 'Pregúntele a CarePath',
+    askLine: 'Un ayudante que encuentra la guía correcta para su pregunta, en inglés o español.',
+    askButton: 'Hacer una pregunta',
+    orgsTitle: 'Para organizaciones comunitarias',
+    orgsLine: 'Damos seguimiento a las referencias de sus clientes. Su personal sigue a cargo.',
+    orgsLink: 'Cómo funciona una alianza',
+    helpTitle: '¿Quiere ayudar?',
+    helpLine: 'Estudiantes y asesores adultos, con supervisión y capacitación.',
+    helpLink: 'Formas de participar',
+  },
+}
+
+const howArt = [SpotReferral, SpotPhone, SpotCalendar, SpotHeart]
 
 export default function Home() {
+  const t = useCopy(copy)
+  const { journeys } = useContent()
+  const assistant = useAssistant()
+
   return (
     <>
-      {/* TITLE PAGE: what this is, on the left; the contents, on the right. */}
+      {/* HERO */}
       <section>
-        <Container className="grid grid-cols-1 gap-12 pb-14 pt-12 sm:pt-16 lg:grid-cols-[1.25fr_1fr] lg:gap-16 lg:pb-20">
+        <Container className="grid grid-cols-1 items-center gap-12 pb-12 pt-10 sm:pt-14 lg:min-h-[min(calc(100svh-7rem),46rem)] lg:grid-cols-[1.05fr_0.95fr]">
           <div>
-            <p className="text-base font-bold text-muted-foreground">A handbook for families in Houston and Katy, Texas</p>
-            <h1 className="mt-6 text-[2.6rem] leading-[1.04] text-ink sm:text-[4.2rem]">
-              A referral is the start of the trip, not the end.
-            </h1>
-            <p className="mt-8 max-w-xl text-xl leading-relaxed text-ink/90">
-              CarePath is a student-led project in Houston and Katy. Working with community organizations, we check in with
-              families after a referral until the appointment really happens.
+            <p className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-border bg-card px-4 py-1.5 font-semibold text-ink">
+              <ShieldCheck aria-hidden="true" className="size-5 text-sage-text" />
+              {t.pilot}
             </p>
-            <p className="mt-6 max-w-xl text-lg text-ink/90">
-              If you have a referral in your hand, start with <Link className={linkClass} to="/guides/referral">the referral guide</Link>.
-              If you work at a community organization, read <Link className={linkClass} to="/organizations">how a partnership works</Link>.
-            </p>
-            <p className="mt-8 max-w-xl border-l-4 border-rubric pl-4 text-base text-ink">
-              <strong>Pilot edition.</strong> We are working with community organizations first. This is not open to the public
-              yet.
-            </p>
+            <h1 className="mt-6 max-w-3xl text-[clamp(3rem,7vw,6rem)] leading-[0.98] tracking-[-0.045em]">{t.title}</h1>
+            <p className="mt-6 max-w-xl text-xl leading-relaxed text-muted-foreground sm:text-[1.35rem]">{t.lead}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild size="lg">
+                <Link to="/guides">{t.findGuide}</Link>
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <Link to="/organizations">{t.forOrgs}</Link>
+              </Button>
+            </div>
           </div>
-
-          <nav aria-labelledby="contents-title" className="lg:pt-2">
-            <h2 id="contents-title" className="border-b border-ink pb-3 text-2xl text-ink">
-              Contents
-            </h2>
-            <ol>
-              {parts.map((p) => (
-                <li key={p.id}>
-                  <a
-                    href={`#${p.id}`}
-                    onClick={(e) => {
-                      e.preventDefault()
-                      document.getElementById(p.id)?.scrollIntoView({ behavior: 'smooth' })
-                    }}
-                    className="group flex items-baseline gap-3 border-b border-rule py-3 hover:bg-signage/50"
-                  >
-                    <span className="w-6 shrink-0 font-serif text-xl text-rubric">{p.no}</span>
-                    <span className="text-lg font-bold text-ink group-hover:underline">{p.title}</span>
-                  </a>
-                  {p.id === 'guides' && (
-                    <ol className="border-b border-rule py-2 pl-9">
-                      {journeys.map((j, i) => (
-                        <li key={j.slug}>
-                          <Link to={`/guides/${j.slug}`} className="flex items-baseline gap-3 py-1.5 text-ink hover:underline">
-                            <span className="w-8 shrink-0 font-serif" style={{ color: (routes[j.slug] ?? defaultRoute).color }}>
-                              3.{i + 1}
-                            </span>
-                            <span>{j.title}</span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ol>
-                  )}
-                </li>
-              ))}
-            </ol>
-          </nav>
+          <figure className="mx-auto w-full max-w-[34rem]">
+            <div className="paper-card px-4 pt-6">
+              <FamilyScene className="w-full" />
+            </div>
+            <figcaption className="mt-5 text-center font-serif text-[1.35rem] italic leading-snug text-ink">
+              {t.caption[0]},
+              <br />
+              <span className="wavy">{t.caption[1]}</span>
+            </figcaption>
+          </figure>
         </Container>
       </section>
 
-      <Chapter
-        no="1"
-        id="schedule"
-        title="The follow-up schedule"
-        intro="Every family follows the same schedule, agreed with the partner organization and an adult advisor. We count a family as helped only when the visit actually happens."
-      >
-        <h3 className="mb-8 text-xl text-ink">How one referral travels, and where we step in</h3>
-        <RouteMap />
-        <div className="mt-14">
-          <FollowUpTimetable />
-        </div>
-      </Chapter>
+      <Lattice />
 
-      <div className="bg-signage">
-        <Chapter
-          no="2"
-          id="before-you-call"
-          title="Know what to ask before you call"
-          intro="Pick a topic to see simple questions for a clinic, hospital, or insurance office. Copy them into a text message, or print them for an appointment."
-        >
-          <p className="-mt-4 mb-8 text-muted-foreground">
-            You don’t need to tell us anything about yourself. Nothing you choose is saved.
-          </p>
-          <QuickGuide />
-        </Chapter>
-      </div>
+      {/* HOW IT WORKS: four pictures, one line each */}
+      <section className="py-14" aria-labelledby="how-title">
+        <Container>
+          <SectionTitle id="how-title" title={t.howTitle} center />
+          <ol className="relative grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+            <WavyLine className="pointer-events-none absolute left-[12%] right-[12%] top-16 hidden h-5 text-shadow-line lg:block" />
+            {t.how.map((step, i) => {
+              const Art = howArt[i]
+              return (
+                <li key={step.title}>
+                  <Reveal delay={i * 0.08} className="relative flex flex-col items-center text-center">
+                    <span className="relative grid size-32 place-items-center rounded-full border-[1.5px] border-ink bg-card">
+                      <Art className="size-24" />
+                      <span className="absolute -right-1 -top-1 grid size-9 place-items-center rounded-full bg-ink font-serif text-lg text-card">
+                        {i + 1}
+                      </span>
+                    </span>
+                    <h3 className="mt-5 text-2xl">{step.title}</h3>
+                    <p className="mt-1 max-w-[16rem] text-muted-foreground">{step.line}</p>
+                  </Reveal>
+                </li>
+              )
+            })}
+          </ol>
+        </Container>
+      </section>
 
-      <Chapter
-        no="3"
-        id="guides"
-        title="Step-by-step guides"
-        intro="Each guide covers what usually happens, who does each step, what to say on the phone, and what to do if things stall."
-      >
-        <ul className="grid gap-x-12 border-b border-ink md:grid-cols-2">
-          {journeys.map((j) => (
-            <li key={j.slug}>
-              <JourneyCard journey={j} />
-            </li>
-          ))}
-        </ul>
-      </Chapter>
-
-      <Chapter
-        no="4"
-        id="status"
-        title="What exists today"
-        intro="We are early. This is what you can use now, what we are building, and what comes later."
-      >
-        <StatusBoard />
-        <div className="mt-10">
-          <WhatWeDontDo />
-        </div>
-      </Chapter>
-
-      <Chapter no="5" id="organizations" title="A note for community organizations">
-        <div className="grid max-w-4xl gap-8 md:grid-cols-[1.4fr_1fr]">
-          <div className="space-y-4 text-lg text-ink/90">
-            <p className="font-serif text-2xl leading-snug text-ink">
-              When your clients get a referral, we help make sure it becomes an appointment.
-            </p>
-            <p>
-              We are looking for one partner organization for a small, supervised pilot with 3 to 5 families. We add follow-up
-              capacity. Your staff stays in charge.
-            </p>
-          </div>
-          <ul className="space-y-3 border-t border-ink pt-4 text-lg md:border-l md:border-t-0 md:pl-6 md:pt-0">
-            <li>
-              <Link className={linkClass} to="/organizations">
-                See how a partnership works
-              </Link>
-            </li>
-            <li>
-              <Link className={linkClass} to="/contact">
-                Contact us
-              </Link>
-            </li>
+      {/* GUIDES */}
+      <section className="py-14" aria-labelledby="guides-title">
+        <Container>
+          <SectionTitle id="guides-title" title={t.guidesTitle} intro={t.guidesIntro} />
+          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {journeys.map((j, i) => (
+              <li key={j.slug}>
+                <Reveal delay={(i % 3) * 0.06} className="h-full">
+                  <GuideCard journey={j} />
+                </Reveal>
+              </li>
+            ))}
           </ul>
-        </div>
-      </Chapter>
+        </Container>
+      </section>
+
+      <Lattice />
+
+      {/* QUICK QUESTIONS */}
+      <section className="py-14" aria-labelledby="ask-title">
+        <Container>
+          <SectionTitle id="ask-title" title={t.askTitle} intro={t.askIntro} />
+          <QuickGuide />
+        </Container>
+      </section>
+
+      {/* ASK CAREPATH */}
+      {site.assistant.enabled && (
+        <section className="py-6">
+          <Container>
+            <Reveal>
+              <div className="paper-card flex flex-col items-center gap-5 p-6 text-center sm:flex-row sm:p-8 sm:text-left">
+                <HelperFace className="size-24 shrink-0 rounded-full border-[1.5px] border-ink" />
+                <div className="flex-1">
+                  <h2 className="text-[2rem] leading-tight">{t.askTitle2}</h2>
+                  <p className="mt-1 text-lg text-muted-foreground">{t.askLine}</p>
+                </div>
+                <Button size="lg" onClick={() => assistant.open()}>
+                  {t.askButton}
+                </Button>
+              </div>
+            </Reveal>
+          </Container>
+        </section>
+      )}
+
+      {/* ORGANIZATIONS AND VOLUNTEERS */}
+      <section className="py-14">
+        <Container className="grid gap-6 md:grid-cols-2">
+          {[
+            { Art: SpotClipboard, title: t.orgsTitle, line: t.orgsLine, link: t.orgsLink, to: '/organizations' },
+            { Art: SpotHands, title: t.helpTitle, line: t.helpLine, link: t.helpLink, to: '/get-involved' },
+          ].map(({ Art, title, line, link, to }, i) => (
+            <Reveal key={to} delay={i * 0.08} className="h-full">
+              <Link to={to} className="paper-card group flex h-full items-center gap-5 p-6 transition-transform hover:-translate-y-1">
+                <Art className="size-24 shrink-0" />
+                <span>
+                  <span className="block font-serif text-[1.6rem] leading-tight text-ink">{title}</span>
+                  <span className="mt-1 block text-muted-foreground">{line}</span>
+                  <span className="mt-3 inline-flex items-center gap-1 font-semibold text-ink underline decoration-shadow-line underline-offset-4 group-hover:decoration-ink">
+                    {link} <ArrowUpRight aria-hidden="true" className="size-4" />
+                  </span>
+                </span>
+              </Link>
+            </Reveal>
+          ))}
+        </Container>
+      </section>
     </>
   )
 }

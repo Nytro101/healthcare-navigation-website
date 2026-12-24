@@ -4,27 +4,27 @@ export const followUpProtocol = [
   {
     when: 'Day 0',
     title: 'Introduction through a partner',
-    body: 'A partner organization introduces a family who has a referral or a healthcare task, and the family agrees (consents) to follow-up. We write down only a first name or ID and the task, never a diagnosis.',
+    body: 'A partner introduces a family, who agrees to follow-up.',
   },
   {
     when: 'Day 0',
     title: 'Make a plan together',
-    body: 'We agree on the next step, who does it, and how the family wants to be contacted. The family gets a one-page guide and call script.',
+    body: 'We agree on the next step and how to stay in touch.',
   },
   {
     when: 'Day 2',
     title: 'First check-in',
-    body: 'Did the office call? Was the referral received? If something is stuck, we help the family make the call or bring the issue back to the partner.',
+    body: 'Did the office call? We help if it’s stuck.',
   },
   {
     when: 'Day 7',
     title: 'One-week check',
-    body: 'Is there an appointment date? Is an interpreter or ride arranged? Anything we can’t handle goes to the partner’s staff.',
+    body: 'Is there a date? An interpreter or ride?',
   },
   {
     when: 'After the visit',
     title: 'Confirm the connection',
-    body: 'Did the appointment happen? What is the next step? We record the outcome (connected, still in progress, or stuck and why).',
+    body: 'Did the visit happen? We record the outcome.',
   },
 ]
 

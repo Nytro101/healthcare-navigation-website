@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 
 import { hasContactEmail, site } from '@/config/site'
+import { useCopy } from '@/i18n/lang'
+import { ui } from '@/i18n/ui'
 import { Container } from '../section'
 import { Logo } from './Logo'
 import { navItems } from './nav'
@@ -8,60 +10,56 @@ import { navItems } from './nav'
 const year = new Date().getFullYear()
 
 export function SiteFooter() {
+  const t = useCopy(ui)
   return (
-    <footer className="border-t-[3px] border-double border-ink bg-signage text-ink print:hidden">
-      <Container className="grid gap-10 py-14 md:grid-cols-[1.3fr_1fr_1.3fr]">
+    <footer className="mt-16 print:hidden">
+      <div aria-hidden="true" className="lattice" />
+      <Container className="grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_1.4fr]">
         <div>
           <Logo />
-          <p className="mt-5 max-w-sm text-ink/85">
-            A student-led project in {site.region} helping make sure healthcare referrals turn into real appointments.
-          </p>
-          <p className="mt-4 text-ink/85">
+          <p className="mt-4 max-w-sm text-muted-foreground">{t.footer.about}</p>
+          <p className="mt-3 text-muted-foreground">
             {hasContactEmail ? (
               <>
-                Email:{' '}
-                <a className="font-bold underline underline-offset-2" href={`mailto:${site.contactEmail}`}>
+                {t.footer.email}:{' '}
+                <a className="font-semibold text-ink underline" href={`mailto:${site.contactEmail}`}>
                   {site.contactEmail}
                 </a>
               </>
             ) : (
-              <>A monitored contact email is being set up.</>
+              t.footer.emailSoon
             )}
           </p>
         </div>
-
-        <nav aria-label="Footer">
-          <h2 className="font-serif text-xl font-semibold">Pages</h2>
-          <ul className="mt-3 space-y-2">
-            {[{ to: '/', label: 'Home' }, ...navItems, { to: '/contact', label: 'Contact' }].map((item) => (
+        <nav aria-label={t.footer.pages}>
+          <h2 className="text-xl">{t.footer.pages}</h2>
+          <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 md:grid-cols-1">
+            {[{ to: '/', key: 'home' as const }, ...navItems, { to: '/contact', key: 'contact' as const }].map((item) => (
               <li key={item.to}>
-                <Link className="text-ink/85 underline-offset-4 hover:text-ink hover:underline" to={item.to}>
-                  {item.label}
+                <Link className="text-ink underline decoration-shadow-line underline-offset-4 hover:decoration-ink" to={item.to}>
+                  {t.nav[item.key]}
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
-
-        <div>
-          <h2 className="font-serif text-xl font-semibold">Privacy</h2>
-          <p className="mt-3 text-ink/85">
-            This website does not use cookies, analytics, or tracking. Fonts are stored on this site, so your browser does not
-            contact Google or other outside services. The guides run in your browser and do not save what you choose.
-          </p>
-          <h2 className="mt-6 font-serif text-xl font-semibold">Languages</h2>
-          <p className="mt-2 text-ink/85">
-            <span lang="es">Español: próximamente.</span> Translations will be published only after review by a qualified
-            translator.
-          </p>
+        <div className="space-y-5">
+          <div>
+            <h2 className="text-xl">{t.footer.privacy}</h2>
+            <p className="mt-2 text-muted-foreground">{t.footer.privacyText}</p>
+          </div>
+          <div>
+            <h2 className="text-xl">{t.footer.translation}</h2>
+            <p className="mt-2 text-muted-foreground">{t.footer.translationText}</p>
+          </div>
         </div>
       </Container>
-      <div className="border-t border-ink/30">
-        <Container className="flex flex-col gap-2 py-6 text-[0.95rem] text-muted-foreground sm:flex-row sm:justify-between">
+      <div className="border-t border-border">
+        <Container className="flex flex-col gap-1 py-5 text-[0.9rem] text-muted-foreground sm:flex-row sm:justify-between">
           <span>
-            © {year} {site.name}. A student-led project in development.
+            © {year} {site.name}. {t.footer.rights}
           </span>
-          <span>Nonmedical information only. Not medical, legal, or immigration advice.</span>
+          <span>{t.footer.notAdvice}</span>
         </Container>
       </div>
     </footer>

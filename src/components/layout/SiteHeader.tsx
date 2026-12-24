@@ -1,85 +1,86 @@
 import { useState } from 'react'
 import { Menu, Search } from 'lucide-react'
-import { NavLink } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 
-import { Button } from '@/components/ui/button'
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
+import { useCopy } from '@/i18n/lang'
+import { ui } from '@/i18n/ui'
 import { cn } from '@/lib/utils'
 import { CommandMenu } from './CommandMenu'
+import { LanguageToggle } from './LanguageToggle'
 import { Logo } from './Logo'
 import { navItems } from './nav'
 
-/** The current page is underlined in rubric red, like a marked heading in a printed guide. */
+/** Nav links are underlined like Health Decoded's; the current page gets a thick ink underline. */
 const linkClass = ({ isActive }: { isActive: boolean }) =>
   cn(
-    'flex h-full items-center border-b-[3px] px-3 pt-1 text-base font-bold transition-colors',
-    isActive ? 'border-rubric text-ink' : 'border-transparent text-ink/80 hover:border-rule hover:text-ink',
+    'rounded-sm py-1 text-[0.98rem] font-semibold text-ink underline decoration-[1.5px] underline-offset-[6px] transition-colors',
+    isActive ? 'decoration-ink decoration-[3px]' : 'decoration-shadow-line hover:decoration-ink',
   )
 
 export function SiteHeader() {
   const [searchOpen, setSearchOpen] = useState(false)
+  const t = useCopy(ui)
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ink bg-paper print:hidden">
-      <div className="mx-auto flex h-16 max-w-6xl items-stretch justify-between gap-3 px-4 sm:px-6">
-        <div className="flex items-center">
-          <Logo />
-        </div>
+    <header className="sticky top-0 z-40 border-b border-border bg-[#faf5ee]/95 backdrop-blur-sm print:hidden">
+      <div className="mx-auto flex h-[4.5rem] max-w-[1440px] items-center justify-between gap-4 px-[clamp(1.25rem,4vw,3.5rem)]">
+        <Logo />
 
-        <nav aria-label="Main" className="hidden items-stretch lg:flex">
+        <nav aria-label={t.menu} className="hidden items-center gap-6 xl:flex">
           {navItems.map((item) => (
             <NavLink key={item.to} to={item.to} className={linkClass}>
-              {item.label}
+              {t.nav[item.key]}
             </NavLink>
           ))}
         </nav>
 
         <div className="flex items-center gap-2">
+          <LanguageToggle className="hidden sm:flex" />
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
-            className="flex min-h-11 cursor-pointer items-center gap-2 rounded-sm border border-ink/40 px-3 text-base font-bold text-ink hover:border-ink hover:bg-signage"
+            aria-label={t.search}
+            className="grid size-11 cursor-pointer place-items-center rounded-full border-[1.5px] border-ink/30 bg-card text-ink hover:border-ink"
           >
             <Search aria-hidden="true" className="size-5" />
-            <span className="hidden sm:inline">Search</span>
-            <span className="sr-only sm:hidden">Search</span>
           </button>
-
-          <Button asChild size="sm" className="hidden lg:inline-flex">
-            <NavLink to="/contact">Contact us</NavLink>
-          </Button>
+          <Link
+            to="/contact"
+            className="hidden min-h-11 items-center rounded-2xl bg-ink px-5 text-[0.98rem] font-semibold text-card shadow-[0_3px_0_#1f1612] hover:-translate-y-px xl:inline-flex"
+          >
+            {t.contactUs}
+          </Link>
 
           <Sheet>
             <SheetTrigger asChild>
               <button
                 type="button"
-                aria-label="Open menu"
-                className="grid size-11 cursor-pointer place-items-center rounded-md text-ink hover:bg-signage lg:hidden"
+                aria-label={t.openMenu}
+                className="grid size-11 cursor-pointer place-items-center rounded-full text-ink hover:bg-secondary xl:hidden"
               >
                 <Menu aria-hidden="true" className="size-7" />
               </button>
             </SheetTrigger>
             <SheetContent>
-              <SheetTitle className="text-xl font-bold">Menu</SheetTitle>
-              <SheetDescription className="sr-only">Site navigation</SheetDescription>
-              <nav aria-label="Mobile" className="mt-2 flex flex-col">
-                {[{ to: '/', label: 'Home' }, ...navItems, { to: '/contact', label: 'Contact us' }].map((item) => (
+              <SheetTitle className="font-serif text-2xl">{t.menu}</SheetTitle>
+              <SheetDescription className="sr-only">{t.menu}</SheetDescription>
+              <nav aria-label={t.menu} className="mt-2 flex flex-col gap-1">
+                {[{ to: '/', key: 'home' as const }, ...navItems, { to: '/contact', key: 'contact' as const }].map((item) => (
                   <SheetClose asChild key={item.to}>
                     <NavLink
                       to={item.to}
                       end={item.to === '/'}
                       className={({ isActive }) =>
-                        cn(
-                          'border-l-4 px-4 py-3 text-xl font-bold text-ink hover:bg-signage',
-                          isActive ? 'border-rubric bg-signage' : 'border-transparent',
-                        )
+                        cn('rounded-2xl px-4 py-3 text-xl font-semibold text-ink hover:bg-secondary', isActive && 'bg-secondary')
                       }
                     >
-                      {item.label}
+                      {t.nav[item.key]}
                     </NavLink>
                   </SheetClose>
                 ))}
               </nav>
+              <LanguageToggle className="mt-4 self-start" />
             </SheetContent>
           </Sheet>
         </div>

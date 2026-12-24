@@ -1,93 +1,91 @@
 /*
-  CarePath design tokens: a printed handbook for families.
+  CarePath design tokens. Shares a visual family with Health Decoded:
+  warm cream paper, dark brown ink, terracotta and sage accents, a soft serif
+  (Fraunces) for headings and Inter for reading. Rounded "paper" cards with an
+  ink outline and a second offset outline, like a stack of index cards.
 
-  Paper background, ink text, a serif for headings and plain Atkinson Hyperlegible
-  for reading. One accent, a rubric red, used the way old manuals mark headings and
-  warnings. Flat colours, square corners, ruled lines instead of boxes and shadows.
-
-  Contrast on paper (#f7f3ea), WCAG AA needs 4.5:1:
-    ink 15.6:1, rubric 8.0:1, pen blue 8.9:1, green 7.4:1, muted 7.0:1.
-  Highlighter is a fill colour only, always with ink text.
+  Contrast on cream (#f7f2ea), WCAG AA needs 4.5:1 for normal text:
+    ink #3d2f29 12:1, body #342923 13:1, muted #6b5b52 6.0:1,
+    terracotta text #9a4f3a 5.3:1, sage text #4a6a53 5.4:1.
+  The lighter terracotta #b96c55, sage #6f947a and amber #d9a25f are fills only.
 */
 @import "tailwindcss";
-@import "@fontsource-variable/atkinson-hyperlegible-next";
-@import "@fontsource-variable/source-serif-4";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/fraunces/full-italic.css";
 
 @theme inline {
-  /* Atkinson Hyperlegible was designed by the Braille Institute for low-vision readers. */
-  --font-sans: "Atkinson Hyperlegible Next Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Source Serif 4 Variable", Georgia, "Times New Roman", serif;
-  --font-serif: "Source Serif 4 Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-serif: "Fraunces Variable", Georgia, "Times New Roman", serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
+  --color-card-foreground: var(--foreground);
+  --color-primary: var(--ink);
+  --color-primary-foreground: var(--card);
   --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--ink);
+  --color-muted: var(--secondary);
   --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
+  --color-accent: var(--secondary);
+  --color-accent-foreground: var(--ink);
+  --color-destructive: var(--alert);
   --color-border: var(--border);
   --color-input: var(--input);
-  --color-ring: var(--ring);
+  --color-ring: var(--terracotta);
 
-  /* Route colours. Each guide and each part of the site has one. */
   --color-ink: var(--ink);
-  --color-route-blue: var(--route-blue);
-  --color-route-green: var(--route-green);
-  --color-signal: var(--signal);
-  --color-signage: var(--signage);
+  --color-cream: var(--background);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-text: var(--terracotta-text);
+  --color-terracotta-soft: var(--terracotta-soft);
+  --color-sage: var(--sage);
+  --color-sage-text: var(--sage-text);
+  --color-sage-soft: var(--sage-soft);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+  --color-shadow-line: var(--shadow-line);
   --color-alert: var(--alert);
+
+  /* Older names, kept so any page not yet restyled still builds. */
   --color-paper: var(--background);
-  --color-rubric: var(--rubric);
+  --color-rubric: var(--terracotta-text);
   --color-rule: var(--border);
+  --color-signage: var(--secondary);
+  --color-signal: var(--amber);
+  --color-route-blue: var(--ink);
+  --color-route-green: var(--sage-text);
 
-  /* Older names kept so existing pages keep working. */
-  --color-brand-navy: var(--ink);
-  --color-brand-navy-2: #22325a;
-  --color-brand-teal: var(--route-blue);
-  --color-brand-mint: var(--signal);
-  --color-brand-sand: var(--signage);
-  --color-brand-ink: var(--ink);
-
-  --radius-sm: 1px;
-  --radius-md: 2px;
-  --radius-lg: 2px;
-  --radius-xl: 3px;
-  --radius-2xl: 3px;
-  --radius-3xl: 3px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-3xl: 28px;
 }
 
 :root {
-  --ink: #1d1b18;
-  --rubric: #8c2a1b;
-  --route-blue: #234a73;
-  --route-green: #2f5d3a;
-  --signal: #f0d77a;
-  --signage: #ece4d3;
-  --alert: #8c2a1b;
+  --background: #f7f2ea;
+  --foreground: #342923;
+  --card: #fffaf3;
+  --ink: #3d2f29;
+  --secondary: #efe7db;
+  --muted-foreground: #6b5b52;
+  --border: #dcd2c5;
+  --input: #a8978a;
+  --shadow-line: #b5a596;
 
-  --background: #f7f3ea;
-  --foreground: #1d1b18;
-  --card: #fffdf8;
-  --card-foreground: #1d1b18;
-  --primary: #1d1b18;
-  --primary-foreground: #fffdf8;
-  --secondary: #ece4d3;
-  --secondary-foreground: #1d1b18;
-  --muted: #efe9dc;
-  --muted-foreground: #554f47;
-  --accent: #ece4d3;
-  --accent-foreground: #1d1b18;
-  --destructive: #8c2a1b;
-  --border: #c9bfa9;
-  --input: #8a8170;
-  --ring: #1d1b18;
+  --terracotta: #b96c55;
+  --terracotta-text: #9a4f3a;
+  --terracotta-soft: #f1e0d6;
+  --sage: #6f947a;
+  --sage-text: #4a6a53;
+  --sage-soft: #e3ebe1;
+  --amber: #d9a25f;
+  --amber-soft: #f6e6cc;
+  --alert: #9a3b2f;
 }
 
 @layer base {
@@ -106,23 +104,55 @@
   h1,
   h2,
   h3 {
-    @apply font-display text-balance;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    @apply font-display text-balance text-ink;
+    font-weight: 450;
+    letter-spacing: -0.02em;
     font-optical-sizing: auto;
   }
-  h4 {
-    @apply text-balance;
-  }
   a {
-    text-underline-offset: 0.18em;
-    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
   }
-  /* Thick ink focus ring with a highlighter edge: visible on paper and on ink. */
   :focus-visible {
-    outline: 3px solid var(--ink);
+    outline: 3px solid var(--terracotta);
     outline-offset: 3px;
-    box-shadow: 0 0 0 3px var(--signal);
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  /* A rounded card with an ink outline and a second outline offset behind it. */
+  .paper-card {
+    background: var(--card);
+    border: 1.5px solid var(--ink);
+    border-radius: 24px;
+    box-shadow:
+      5px 5px 0 -1.5px var(--background),
+      5px 5px 0 0 var(--shadow-line);
+  }
+  .paper-card-soft {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 24px;
+  }
+  /* Section title with a thick ink rule under it, as on Health Decoded. */
+  .title-rule {
+    display: inline-block;
+    padding-bottom: 0.15em;
+    border-bottom: 3px solid var(--ink);
+  }
+  .wavy {
+    text-decoration-line: underline;
+    text-decoration-style: wavy;
+    text-decoration-color: var(--terracotta);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.3em;
+  }
+  /* Woven band of crosses and dots between big sections. */
+  .lattice {
+    height: 44px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='44' viewBox='0 0 24 44'%3E%3Cpath d='M0 14 L12 26 L24 14 M0 26 L12 14 L24 26' fill='none' stroke='%23b5a596' stroke-width='1.2'/%3E%3Ccircle cx='12' cy='4' r='2.6' fill='none' stroke='%23b96c55' stroke-width='1.3'/%3E%3Ccircle cx='0' cy='40' r='2.6' fill='none' stroke='%23b96c55' stroke-width='1.3'/%3E%3Ccircle cx='24' cy='40' r='2.6' fill='none' stroke='%23b96c55' stroke-width='1.3'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-position: center;
   }
 }
 
@@ -131,6 +161,9 @@
 }
 @keyframes fade-in {
   from { opacity: 0; }
+}
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
 }
 @keyframes accordion-down {
   from { height: 0; }
@@ -150,7 +183,7 @@
   }
 }
 
-/* Print: guides become one-page handouts families can bring to a call. */
+/* Print: guides become handouts families can bring to a call. */
 @media print {
   @page {
     margin: 1.5cm;
@@ -167,7 +200,18 @@
     color: #000 !important;
     box-shadow: none !important;
   }
+  .paper-card {
+    border-color: #000;
+  }
   a {
     text-decoration: underline;
   }
+}
+
+/* Fraunces italics have "wonky" swash letters by default; keep them plain so quotes stay easy to read. */
+.font-serif,
+h1,
+h2,
+h3 {
+  font-variation-settings: 'WONK' 0, 'SOFT' 50;
 }

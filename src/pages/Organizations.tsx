@@ -1,117 +1,142 @@
+import { HeartHandshake, ShieldCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
-import { FollowUpTimetable } from '@/components/home/FollowUpTimetable'
-import { WhatWeDontDo } from '@/components/StatusBoard'
-import { Container, PageHero, SectionHeading } from '@/components/section'
+import { SpotCalendar, SpotClipboard, SpotPhone, SpotReferral } from '@/components/illustrations'
+import { Reveal } from '@/components/Reveal'
+import { Container, Lattice, PageHero, SectionTitle } from '@/components/section'
 import { Button } from '@/components/ui/button'
-import { connectedDefinition } from '@/data/content'
+import { FeatureTile, Timeline, TintCard, TickList } from '@/components/visuals'
+import { useContent } from '@/data'
+import { useCopy, type Localized } from '@/i18n/lang'
 
-const offer = [
-  { title: 'Follow-up capacity', body: 'Scheduled check-ins with families after a referral, so your staff doesn’t have to chase every one.' },
-  { title: 'Plain-language materials', body: 'One-page guides and call scripts your caseworkers can hand out or send by text or WhatsApp.' },
-  { title: 'Shared learning', body: 'A summary, with no personal details, of where referrals break down: no call back, wrong office, cost, language.' },
-]
-
-const safeguards = [
-  'An adult advisor supervises all work with families.',
-  'Families are introduced by your staff and agree to follow-up first.',
-  'We store only a made-up ID and the task status. No diagnoses, birth dates, or ID numbers.',
-  'Volunteers never log in to portals or accounts for families.',
-  'Anything medical, legal, or urgent goes back to your staff or emergency services.',
-]
-
-const asks = [
-  'A 20-minute conversation about where referrals break down for your clients',
-  'One staff contact for questions and hand-offs',
-  'Introductions to 3 to 5 families who want follow-up help, with their consent',
-  'Review of our materials before we use them',
-]
-
-function Checklist({ items, mark = 'bg-route-green' }: { items: string[]; mark?: string }) {
-  return (
-    <ul className="space-y-3">
-      {items.map((item) => (
-        <li key={item} className="flex gap-3 text-lg">
-          <span aria-hidden="true" className={`mt-2 size-3 shrink-0 rounded-sm ${mark}`} />
-          {item}
-        </li>
-      ))}
-    </ul>
-  )
+interface OrgCopy {
+  title: string
+  intro: string
+  start: string
+  offerTitle: string
+  offer: { title: string; line: string }[]
+  timelineTitle: string
+  timelineIntro: string
+  connected: string
+  safeguards: string
+  safeguardItems: string[]
+  askTitle: string
+  asks: string[]
+  dontTitle: string
+  contact: string
 }
 
+const copy: Localized<OrgCopy> = {
+  en: {
+    title: 'Referrals that turn into appointments.',
+    intro: 'We add supervised student follow-up to your program. Your staff stays in charge.',
+    start: 'Start a conversation',
+    offerTitle: 'What we offer',
+    offer: [
+      { title: 'Follow-up calls', line: 'Check-ins after each referral, so your staff doesn’t chase them.' },
+      { title: 'Plain handouts', line: 'One-page guides and scripts to print or text.' },
+      { title: 'What we learn', line: 'Where referrals get stuck, with no personal details.' },
+    ],
+    timelineTitle: 'With each family',
+    timelineIntro: 'Our pilot plan. We’ll adjust it with you.',
+    connected: 'We only count',
+    safeguards: 'Safeguards',
+    safeguardItems: [
+      'An adult advisor supervises all work.',
+      'Families agree to follow-up first.',
+      'We keep a made-up ID and the task status only.',
+      'Volunteers never log in to accounts for families.',
+      'Medical, legal or urgent issues go back to your staff.',
+    ],
+    askTitle: 'What we’d ask of you',
+    asks: ['A 20-minute conversation', 'One staff contact', '3 to 5 families who agree to follow-up', 'A review of our handouts'],
+    dontTitle: 'What we don’t do',
+    contact: 'Contact us',
+  },
+  es: {
+    title: 'Referencias que se convierten en citas.',
+    intro: 'Agregamos seguimiento supervisado por estudiantes a su programa. Su personal sigue a cargo.',
+    start: 'Empezar una conversación',
+    offerTitle: 'Lo que ofrecemos',
+    offer: [
+      { title: 'Llamadas de seguimiento', line: 'Llamadas después de cada referencia, para que su personal no tenga que perseguirlas.' },
+      { title: 'Folletos sencillos', line: 'Guías de una página y guiones para imprimir o mandar por texto.' },
+      { title: 'Lo que aprendemos', line: 'Dónde se atoran las referencias, sin datos personales.' },
+    ],
+    timelineTitle: 'Con cada familia',
+    timelineIntro: 'Nuestro plan piloto. Lo ajustaremos con ustedes.',
+    connected: 'Solo contamos',
+    safeguards: 'Protecciones',
+    safeguardItems: [
+      'Un asesor adulto supervisa todo el trabajo.',
+      'Las familias aceptan el seguimiento primero.',
+      'Solo guardamos un número inventado y el estado de la tarea.',
+      'Los voluntarios nunca entran a las cuentas de las familias.',
+      'Lo médico, legal o urgente regresa a su personal.',
+    ],
+    askTitle: 'Lo que les pediríamos',
+    asks: ['Una conversación de 20 minutos', 'Una persona de contacto', 'De 3 a 5 familias que acepten el seguimiento', 'Revisar nuestros folletos'],
+    dontTitle: 'Lo que no hacemos',
+    contact: 'Contáctenos',
+  },
+}
+
+const offerArt = [SpotPhone, SpotReferral, SpotCalendar]
+
 export default function Organizations() {
+  const t = useCopy(copy)
+  const { followUpProtocol, connectedDefinition, whatWeDontDo } = useContent()
+
   return (
     <>
-      <PageHero
-        crumb="For community organizations"
-        title="When your clients get a referral, we help make sure it becomes an appointment."
-        intro="CarePath adds supervised student follow-up to programs that already help families. We don’t replace your navigators or caseworkers. We help close the loop they don’t have time to close."
-        stripe="var(--rubric)"
-      >
+      <PageHero title={t.title} intro={t.intro} art={<SpotClipboard className="size-56" />}>
         <Button asChild size="lg" className="mt-8">
-          <Link to="/contact">Start a conversation</Link>
+          <Link to="/contact">{t.start}</Link>
         </Button>
       </PageHero>
 
-      <section className="py-16">
+      <section className="py-12" aria-labelledby="offer">
         <Container>
-          <SectionHeading title="What we offer" />
-          <dl className="max-w-3xl border-b border-ink">
-            {offer.map(({ title, body }, i) => (
-              <div key={title} className="grid grid-cols-[2.5rem_1fr] gap-x-4 border-t border-ink py-5 sm:grid-cols-[3rem_12rem_1fr]">
-                <span aria-hidden="true" className="row-span-2 font-serif text-3xl leading-none text-rubric sm:row-span-1">
-                  {i + 1}
-                </span>
-                <dt className="font-serif text-xl font-semibold text-ink">{title}</dt>
-                <dd className="mt-1 text-lg text-muted-foreground sm:mt-0">{body}</dd>
-              </div>
-            ))}
-          </dl>
-        </Container>
-      </section>
-
-      <section className="bg-signage py-16">
-        <Container>
-          <SectionHeading
-            title="What happens with each family"
-            intro="This is the plan for our first pilot. We will adjust it with our partner and adult advisor."
-          />
-          <FollowUpTimetable />
-        </Container>
-      </section>
-
-      <section className="py-16">
-        <Container className="grid gap-12 lg:grid-cols-2">
-          <div>
-            <h2 className="text-3xl font-bold text-ink">What counts as “connected”</h2>
-            <p className="mb-5 mt-3 text-lg text-muted-foreground">We only count outcomes that actually happened:</p>
-            <Checklist items={connectedDefinition} />
-            <p className="mt-6 text-lg text-muted-foreground">
-              Not counted: emails sent, pages visited, or volunteer hours. Pilot goal: 3 to 5 families, then 12.
-            </p>
-          </div>
-          <div>
-            <h2 className="text-3xl font-bold text-ink">Safeguards</h2>
-            <div className="mt-5">
-              <Checklist items={safeguards} mark="bg-ink" />
-            </div>
+          <SectionTitle id="offer" title={t.offerTitle} />
+          <div className="grid gap-6 md:grid-cols-3">
+            {t.offer.map((o, i) => {
+              const Art = offerArt[i]
+              return (
+                <Reveal key={o.title} delay={i * 0.06} className="h-full">
+                  <FeatureTile art={<Art className="size-24" />} title={o.title} line={o.line} />
+                </Reveal>
+              )
+            })}
           </div>
         </Container>
       </section>
 
-      <section className="border-t border-ink py-16">
-        <Container className="grid gap-12 lg:grid-cols-2">
-          <div>
-            <h2 className="text-3xl font-bold text-ink">What we’d ask of a partner</h2>
-            <div className="mt-5">
-              <Checklist items={asks} mark="bg-rubric" />
-            </div>
-            <Button asChild size="lg" className="mt-8">
-              <Link to="/contact">Contact us</Link>
+      <Lattice />
+
+      <section className="py-12" aria-labelledby="timeline">
+        <Container>
+          <SectionTitle id="timeline" title={t.timelineTitle} intro={t.timelineIntro} />
+          <Timeline steps={followUpProtocol} caption={t.timelineTitle} />
+        </Container>
+      </section>
+
+      <section className="py-12">
+        <Container className="grid gap-6 lg:grid-cols-2">
+          <TintCard tone="sage" title={t.connected} icon={<HeartHandshake className="size-5 text-ink" />}>
+            <TickList items={connectedDefinition} />
+          </TintCard>
+          <TintCard tone="amber" title={t.safeguards} icon={<ShieldCheck className="size-5 text-ink" />}>
+            <TickList items={t.safeguardItems} mark="dot" />
+          </TintCard>
+          <TintCard title={t.askTitle}>
+            <TickList items={t.asks} mark="dot" />
+            <Button asChild className="mt-6">
+              <Link to="/contact">{t.contact}</Link>
             </Button>
-          </div>
-          <WhatWeDontDo />
+          </TintCard>
+          <TintCard tone="terracotta" title={t.dontTitle}>
+            <TickList items={whatWeDontDo} mark="cross" />
+          </TintCard>
         </Container>
       </section>
     </>

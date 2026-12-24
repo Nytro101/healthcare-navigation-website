@@ -18,6 +18,17 @@ export const site = {
     text: 'If this is a medical emergency, call 911. For a mental health crisis, call or text 988.',
   },
 
+  /**
+   * The chat helper in the corner of every page. See "AI assistant" in README.md.
+   *  - mode 'local':  searches CarePath's guides in the browser. No AI, nothing is sent anywhere.
+   *  - mode 'remote': sends questions to your own backend at `endpoint`, which calls an AI model.
+   */
+  assistant: {
+    enabled: true,
+    mode: 'local' as 'local' | 'remote',
+    endpoint: '',
+  },
+
   /** Last time a person reviewed the guides for accuracy (YYYY-MM-DD). */
   contentLastReviewed: '2026-11-11',
 } as const

@@ -3,97 +3,75 @@ import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
 export function Container({ className, children }: { className?: string; children: ReactNode }) {
-  return <div className={cn('mx-auto w-full max-w-6xl px-5 sm:px-8', className)}>{children}</div>
+  return <div className={cn('mx-auto w-full max-w-[1440px] px-[clamp(1.25rem,4vw,3.5rem)]', className)}>{children}</div>
 }
 
-/** Plain section heading: serif title over an optional intro paragraph. */
-export function SectionHeading({
+/** Big serif section title with a thick ink rule under it, and an optional one-line intro beside it. */
+export function SectionTitle({
   title,
   intro,
-  dark = false,
+  id,
   className,
+  center = false,
 }: {
   title: ReactNode
   intro?: ReactNode
-  dark?: boolean
+  id?: string
   className?: string
+  center?: boolean
 }) {
   return (
-    <div className={cn('mb-10 max-w-2xl', className)}>
-      <h2 className={cn('text-3xl leading-tight sm:text-4xl', dark ? 'text-white' : 'text-ink')}>{title}</h2>
-      {intro && <p className={cn('mt-4 text-lg', dark ? 'text-white/90' : 'text-muted-foreground')}>{intro}</p>}
+    <div
+      className={cn(
+        'mb-10 flex flex-col gap-4',
+        center ? 'items-center text-center' : 'lg:flex-row lg:items-end lg:justify-between lg:gap-12',
+        className,
+      )}
+    >
+      <h2 id={id} className="title-rule text-[clamp(2.1rem,4.4vw,3.4rem)] leading-[1.05]">
+        {title}
+      </h2>
+      {intro && <p className={cn('max-w-xl text-lg text-muted-foreground', !center && 'lg:pb-2')}>{intro}</p>}
     </div>
   )
 }
 
-/**
- * A handbook chapter: a double rule across the page, the chapter number in the left
- * margin, the content on the right. On phones the number sits above the title.
- */
-export function Chapter({
-  no,
+/** Kept for older call sites: a section title without the side-by-side layout. */
+export function SectionHeading({ title, intro, className }: { title: ReactNode; intro?: ReactNode; dark?: boolean; className?: string }) {
+  return <SectionTitle title={title} intro={intro} className={className} />
+}
+
+/** Top of inner pages: a picture on one side, a short title and one sentence on the other. */
+export function PageHero({
   title,
   intro,
-  id,
+  art,
   children,
-  className,
 }: {
-  no: string
-  title: ReactNode
+  /** Short "where you are" text; kept for older call sites but no longer shown. */
+  crumb?: ReactNode
+  title: string
   intro?: ReactNode
-  id?: string
+  art?: ReactNode
+  /** Kept for older call sites; ignored. */
+  stripe?: string
   children?: ReactNode
-  className?: string
 }) {
   return (
-    <section id={id} className={cn('py-14 sm:py-20', className)} aria-labelledby={id ? `${id}-title` : undefined}>
-      <Container>
-        <div className="border-t-[3px] border-double border-ink pt-8 lg:grid lg:grid-cols-[9rem_1fr] lg:gap-10">
-          <p aria-hidden="true" className="font-serif text-5xl leading-none text-rubric lg:text-6xl">
-            {no}
-          </p>
-          <div className="mt-4 min-w-0 lg:mt-0">
-            <h2 id={id ? `${id}-title` : undefined} className="max-w-3xl text-3xl leading-tight text-ink sm:text-[2.6rem]">
-              <span className="sr-only">Part {no}: </span>
-              {title}
-            </h2>
-            {intro && <p className="mt-4 max-w-2xl text-lg text-muted-foreground">{intro}</p>}
-            {children && <div className="mt-10">{children}</div>}
-          </div>
+    <section>
+      <Container className="grid grid-cols-1 items-center gap-8 pb-10 pt-12 sm:pt-16 lg:grid-cols-[1fr_auto] lg:gap-16">
+        <div>
+          <h1 className="max-w-3xl text-[clamp(2.6rem,6vw,4.6rem)] leading-[1.02] tracking-[-0.035em]">{title}</h1>
+          {intro && <p className="mt-5 max-w-2xl text-xl leading-relaxed text-muted-foreground">{intro}</p>}
+          {children}
         </div>
+        {art && <div className="hidden justify-self-end lg:block print:hidden">{art}</div>}
       </Container>
     </section>
   )
 }
 
-/**
- * Title block at the top of inner pages, set like a handbook chapter opening:
- * a short "where you are" line, a large serif title, then a rule across the page.
- */
-export function PageHero({
-  crumb,
-  title,
-  intro,
-  children,
-}: {
-  crumb?: ReactNode
-  title: string
-  intro?: ReactNode
-  /** Kept so older pages can still pass it; the handbook look no longer shows a coloured bar. */
-  stripe?: string
-  children?: ReactNode
-}) {
-  return (
-    <section className="print:bg-white">
-      <Container className="pb-10 pt-12 sm:pb-14 sm:pt-16">
-        {crumb && <p className="mb-5 text-base font-bold text-muted-foreground print:text-black">{crumb}</p>}
-        <h1 className="max-w-4xl text-[2.5rem] leading-[1.08] text-ink sm:text-6xl">{title}</h1>
-        {intro && <p className="mt-6 max-w-2xl text-lg text-muted-foreground sm:text-xl print:text-black">{intro}</p>}
-        {children}
-      </Container>
-      <Container>
-        <div className="border-b border-ink" />
-      </Container>
-    </section>
-  )
+/** The woven band of crosses and dots that separates big sections. */
+export function Lattice({ className }: { className?: string }) {
+  return <div aria-hidden="true" className={cn('lattice my-6 print:hidden', className)} />
 }

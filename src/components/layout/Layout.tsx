@@ -1,6 +1,9 @@
 import { useEffect, useRef } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 
+import { AssistantWidget } from '@/components/assistant/AssistantWidget'
+import { useCopy } from '@/i18n/lang'
+import { ui } from '@/i18n/ui'
 import { EmergencyBar } from './EmergencyBar'
 import { SiteFooter } from './SiteFooter'
 import { SiteHeader } from './SiteHeader'
@@ -9,6 +12,7 @@ export function Layout() {
   const { pathname } = useLocation()
   const mainRef = useRef<HTMLElement>(null)
   const firstRender = useRef(true)
+  const t = useCopy(ui)
 
   // On page change: scroll to top and move keyboard/screen-reader focus to the new content.
   useEffect(() => {
@@ -26,9 +30,9 @@ export function Layout() {
       <button
         type="button"
         onClick={() => mainRef.current?.focus()}
-        className="sr-only z-50 rounded-md border border-ink bg-card px-4 py-3 font-bold focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[80]"
+        className="sr-only z-50 rounded-2xl border-[1.5px] border-ink bg-card px-4 py-3 font-semibold focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[80]"
       >
-        Skip to content
+        {t.skip}
       </button>
       <EmergencyBar />
       <SiteHeader />
@@ -36,6 +40,7 @@ export function Layout() {
         <Outlet />
       </main>
       <SiteFooter />
+      <AssistantWidget />
     </div>
   )
 }

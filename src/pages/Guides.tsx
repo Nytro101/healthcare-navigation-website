@@ -2,16 +2,39 @@ import { useEffect, useMemo, useState } from 'react'
 import { Search } from 'lucide-react'
 import { useSearchParams } from 'react-router-dom'
 
-import { JourneyCard } from '@/components/JourneyCard'
-import { Container, PageHero, SectionHeading } from '@/components/section'
+import { GuideCard } from '@/components/GuideCard'
+import { SpotInterpreter } from '@/components/illustrations'
+import { Reveal } from '@/components/Reveal'
+import { Container, Lattice, PageHero, SectionTitle } from '@/components/section'
 import { Input } from '@/components/ui/input'
-import { glossary } from '@/data/glossary'
-import { journeys } from '@/data/journeys'
+import { useContent } from '@/data'
+import { useCopy, type Localized } from '@/i18n/lang'
 import { cn } from '@/lib/utils'
 
+const copy: Localized<{ title: string; intro: string; words: string; wordsIntro: string; find: string; none: string }> = {
+  en: {
+    title: 'Guides',
+    intro: 'Pick your situation. Each guide fits on one printed page.',
+    words: 'Healthcare words',
+    wordsIntro: 'Plain meanings for words you hear at the clinic.',
+    find: 'Find a word',
+    none: 'No word matches that. Try another.',
+  },
+  es: {
+    title: 'Guías',
+    intro: 'Elija su situación. Cada guía cabe en una página impresa.',
+    words: 'Palabras de salud',
+    wordsIntro: 'Significados sencillos de palabras que oye en la clínica.',
+    find: 'Buscar una palabra',
+    none: 'Ninguna palabra coincide. Pruebe otra.',
+  },
+}
+
 export default function Guides() {
+  const t = useCopy(copy)
+  const { journeys, glossary } = useContent()
   const [query, setQuery] = useState('')
-  // The site search links here as /guides?term=copay to jump straight to a word.
+  // The site search and chat helper link here as /guides?term=copay to jump straight to a word.
   const [params] = useSearchParams()
   const term = params.get('term')
   useEffect(() => {
@@ -21,62 +44,64 @@ export default function Guides() {
     return () => clearTimeout(id)
   }, [term])
   const terms = useMemo(() => {
-    const q = query.trim().toLowerCase()
-    return q ? glossary.filter((t) => `${t.term} ${t.definition}`.toLowerCase().includes(q)) : glossary
-  }, [query])
+    const fold = (v: string) => v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    const q = fold(query.trim())
+    return q ? glossary.filter((g) => fold(`${g.term} ${g.definition}`).includes(q)) : glossary
+  }, [query, glossary])
 
   return (
     <>
-      <PageHero
-        crumb="Guides"
-        title="Step-by-step guides for common healthcare situations"
-        intro="Each guide is written in plain language and can be printed or copied to share. Use them on your own, or with a volunteer or caseworker."
-      />
+      <PageHero title={t.title} intro={t.intro} />
 
-      <section className="py-16">
+      <section className="pb-14">
         <Container>
-          <ul className="grid gap-x-10 border-b border-ink md:grid-cols-2">
-            {journeys.map((j) => (
+          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {journeys.map((j, i) => (
               <li key={j.slug}>
-                <JourneyCard journey={j} />
+                <Reveal delay={(i % 3) * 0.06} className="h-full">
+                  <GuideCard journey={j} showSummary />
+                </Reveal>
               </li>
             ))}
           </ul>
         </Container>
       </section>
 
-      <section id="glossary" className="bg-signage py-16">
+      <Lattice />
+
+      <section id="glossary" className="py-14" aria-labelledby="words-title">
         <Container>
-          <SectionHeading
-            title="Healthcare words, explained simply"
-            intro="Not sure what a word means? Look it up here. It is always OK to ask staff what a word means too."
-          />
-          <div className="relative mb-8 max-w-md">
+          <div className="flex items-center gap-5">
+            <SpotInterpreter className="hidden size-20 shrink-0 sm:block" />
+            <SectionTitle id="words-title" title={t.words} intro={t.wordsIntro} className="mb-0 flex-1" />
+          </div>
+          <div className="relative mt-8 max-w-md">
             <label htmlFor="glossary-search" className="sr-only">
-              Search words
+              {t.find}
             </label>
             <Search aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted-foreground" />
             <Input
               id="glossary-search"
               type="search"
-              placeholder="Search words, e.g. “copay”"
+              placeholder={t.find}
               className="pl-12"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
           </div>
-          <p className="sr-only" aria-live="polite">
-            {terms.length} words shown
-          </p>
-          <dl className="grid gap-x-10 md:grid-cols-2">
-            {terms.map((t) => (
-              <div key={t.id} id={`term-${t.id}`} className={cn('border-t border-ink py-5', t.id === term && 'border-l-4 border-l-rubric bg-card pl-4')}>
-                <dt className="text-xl font-bold text-ink">{t.term}</dt>
-                <dd className="mt-1 text-lg text-foreground/90">{t.definition}</dd>
+          <dl className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {terms.map((g) => (
+              <div
+                key={g.id}
+                id={`term-${g.id}`}
+                className={cn('paper-card-soft scroll-mt-28 p-5', g.id === term && 'border-ink bg-amber-soft')}
+              >
+                <dt className="font-serif text-[1.35rem] leading-snug text-ink">{g.term}</dt>
+                <dd className="mt-1 text-muted-foreground">{g.definition}</dd>
               </div>
             ))}
           </dl>
-          {terms.length === 0 && <p className="text-lg text-muted-foreground">No words match “{query}”.</p>}
+          {terms.length === 0 && <p className="mt-6 text-lg text-muted-foreground">{t.none}</p>}
         </Container>
       </section>
     </>

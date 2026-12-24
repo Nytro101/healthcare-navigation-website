@@ -1,26 +1,75 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, type ComponentType } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowLeft, Lock } from 'lucide-react'
+import { ArrowLeft, Check, Lock } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
+import {
+  SpotBill,
+  SpotBus,
+  SpotClinic,
+  SpotInterpreter,
+  SpotPhone,
+  SpotPortal,
+  SpotReferral,
+} from '@/components/illustrations'
 import { Button } from '@/components/ui/button'
-import { getJourney } from '@/data/journeys'
-import { defaultRoute, routes } from '@/data/routes'
-import { topics, type Topic } from '@/data/topics'
+import { useContent } from '@/data'
+import type { Topic } from '@/data/topics'
+import { useCopy, type Localized } from '@/i18n/lang'
 import { CopyButton, PrintButton } from './ShareButtons'
 
-/** Two-step guide: choose a topic → see questions to ask + links to the full guide and matching resources. */
+const topicArt: Record<string, ComponentType<{ className?: string }>> = {
+  start: SpotClinic,
+  referral: SpotReferral,
+  costs: SpotBill,
+  language: SpotInterpreter,
+  staff: SpotPhone,
+  transport: SpotBus,
+  portal: SpotPortal,
+}
+
+const copy: Localized<{
+  title: string
+  note: string
+  askAbout: string
+  confirm: string
+  fullGuide: string
+  resources: string
+  another: string
+  private: string
+}> = {
+  en: {
+    title: 'What do you need help with?',
+    note: 'Pick one. Nothing you choose is saved.',
+    askAbout: 'Questions to ask about',
+    confirm: 'Every office is different. Always confirm with them.',
+    fullGuide: 'Read the full guide',
+    resources: 'Find resources',
+    another: 'Pick another topic',
+    private: 'Runs on your device. Nothing is sent or saved.',
+  },
+  es: {
+    title: '¿Con qué necesita ayuda?',
+    note: 'Elija una. Nada de lo que elija se guarda.',
+    askAbout: 'Preguntas sobre',
+    confirm: 'Cada oficina es diferente. Siempre confírmelo con ellos.',
+    fullGuide: 'Leer la guía completa',
+    resources: 'Buscar recursos',
+    another: 'Elegir otro tema',
+    private: 'Funciona en su aparato. Nada se envía ni se guarda.',
+  },
+}
+
+/** Two steps: pick a topic tile, then see questions to ask plus links to the guide and resources. */
 export function QuickGuide() {
-  const [topic, setTopic] = useState<Topic | null>(null)
+  const { topics, getJourney } = useContent()
+  const t = useCopy(copy)
+  const [topicId, setTopicId] = useState<string | null>(null)
+  const topic: Topic | undefined = topics.find((x) => x.id === topicId)
   const headingRef = useRef<HTMLHeadingElement>(null)
   const listRef = useRef<HTMLDivElement>(null)
 
-  function choose(t: Topic | null) {
-    setTopic(t)
-  }
-
-  // After the old step finishes animating out, move focus to the new step
-  // so screen reader and keyboard users know the content changed.
+  // After the old step animates out, move focus to the new one so keyboard and screen reader users follow.
   function focusNewStep() {
     requestAnimationFrame(() => (topic ? headingRef.current?.focus() : listRef.current?.querySelector('button')?.focus()))
   }
@@ -28,87 +77,79 @@ export function QuickGuide() {
   const journey = topic?.journey ? getJourney(topic.journey) : undefined
 
   return (
-    <div className="border border-ink bg-card p-5 text-foreground sm:p-8">
-      {/* Two-stop progress line: choose a topic, then see your questions. */}
-      <div className="mb-6 flex items-center gap-3 text-base font-bold text-ink">
-        <span aria-live="polite">Step {topic ? 2 : 1} of 2</span>
-        <span aria-hidden="true" className="relative h-2 flex-1 bg-signage">
-          <motion.span className="absolute inset-y-0 left-0 bg-ink" animate={{ width: topic ? '100%' : '50%' }} />
-        </span>
-      </div>
-
+    <div className="paper-card p-5 sm:p-8">
       <AnimatePresence mode="wait" initial={false} onExitComplete={focusNewStep}>
         {!topic ? (
-          <motion.div
-            key="step1"
-            ref={listRef}
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -20 }}
-          >
-            <h3 className="text-2xl font-bold text-ink">What do you need help with?</h3>
-            <p className="mt-2 text-muted-foreground">Choose one. Please don’t enter symptoms or private details.</p>
-            <ul className="mt-5 grid gap-2.5">
-              {topics.map((t) => (
-                <li key={t.id}>
-                  <button
-                    type="button"
-                    onClick={() => choose(t)}
-                    // The left edge shows the colour of the guide this topic leads to.
-                    style={{ borderLeftColor: (t.journey && routes[t.journey]?.color) || defaultRoute.color }}
-                    className="flex w-full cursor-pointer items-center gap-4 border border-rule border-l-4 p-4 text-left hover:border-ink hover:bg-signage"
-                  >
-                    <span>
-                      <span className="block text-lg font-semibold">{t.label}</span>
-                      <span className="block text-base text-muted-foreground">{t.hint}</span>
-                    </span>
-                  </button>
-                </li>
-              ))}
+          <motion.div key="step1" ref={listRef} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}>
+            <h3 className="text-[1.75rem] leading-tight">{t.title}</h3>
+            <p className="mt-1 text-muted-foreground">{t.note}</p>
+            <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+              {topics.map((tp) => {
+                const Art = topicArt[tp.id] ?? SpotClinic
+                return (
+                  <li key={tp.id}>
+                    <button
+                      type="button"
+                      onClick={() => setTopicId(tp.id)}
+                      className="flex h-full w-full cursor-pointer flex-col items-center gap-2 rounded-[20px] border-[1.5px] border-border bg-background p-4 text-center transition hover:-translate-y-0.5 hover:border-ink"
+                    >
+                      <Art className="size-16" />
+                      <span className="font-semibold leading-snug text-ink">{tp.label}</span>
+                    </button>
+                  </li>
+                )
+              })}
             </ul>
           </motion.div>
         ) : (
-          <motion.div key="step2" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }}>
-            <p className="text-base font-bold text-muted-foreground">Questions you can ask about</p>
-            <h3 ref={headingRef} tabIndex={-1} className="mt-1 text-2xl font-bold text-ink outline-none">
-              {topic.label}
-            </h3>
-            <ol className="mt-4 list-decimal space-y-3 pl-6 text-lg marker:font-bold marker:text-ink">
-              {topic.questions.map((q) => (
-                <li key={q}>{q}</li>
-              ))}
-            </ol>
-            <p className="mt-4 text-base text-muted-foreground">Answers are different at each office. Always confirm with them.</p>
-
-            <div className="mt-5 flex flex-wrap gap-2">
-              <CopyButton text={`${topic.label}\n\n${topic.questions.map((q, i) => `${i + 1}. ${q}`).join('\n')}`} />
-              <PrintButton />
+          <motion.div key="step2" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}>
+            <div className="flex items-center gap-4">
+              {(() => {
+                const Art = topicArt[topic.id] ?? SpotClinic
+                return <Art className="size-16 shrink-0" />
+              })()}
+              <div>
+                <p className="text-muted-foreground">{t.askAbout}</p>
+                <h3 ref={headingRef} tabIndex={-1} className="text-[1.75rem] leading-tight outline-none">
+                  {topic.label}
+                </h3>
+              </div>
             </div>
-
-            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+            <ul className="mt-6 space-y-3">
+              {topic.questions.map((q) => (
+                <li key={q} className="flex gap-3 rounded-2xl bg-background px-4 py-3 text-lg">
+                  <span aria-hidden="true" className="mt-1 grid size-6 shrink-0 place-items-center rounded-full bg-sage text-card">
+                    <Check className="size-4" />
+                  </span>
+                  {q}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-muted-foreground">{t.confirm}</p>
+            <div className="mt-5 flex flex-wrap gap-3">
               {journey && (
                 <Button asChild>
-                  <Link to={`/guides/${journey.slug}`}>
-                    Read the full guide
-                  </Link>
+                  <Link to={`/guides/${journey.slug}`}>{t.fullGuide}</Link>
                 </Button>
               )}
               {topic.resourceCategory && (
                 <Button asChild variant="outline">
-                  <Link to={`/directory?category=${encodeURIComponent(topic.resourceCategory)}`}>Find related resources</Link>
+                  <Link to={`/directory?category=${encodeURIComponent(topic.resourceCategory)}`}>{t.resources}</Link>
                 </Button>
               )}
+              <CopyButton text={`${topic.label}\n\n${topic.questions.map((q, i) => `${i + 1}. ${q}`).join('\n')}`} />
+              <PrintButton />
             </div>
-            <Button variant="ghost" className="mt-4" onClick={() => choose(null)}>
-              <ArrowLeft aria-hidden="true" /> Choose another topic
+            <Button variant="ghost" className="mt-4" onClick={() => setTopicId(null)}>
+              <ArrowLeft aria-hidden="true" /> {t.another}
             </Button>
           </motion.div>
         )}
       </AnimatePresence>
 
-      <p className="mt-6 flex items-start gap-2 border-t pt-4 text-base text-muted-foreground">
-        <Lock aria-hidden="true" className="mt-1 size-4 shrink-0" />
-        This guide runs on your device. It does not send or save your choices.
+      <p className="mt-6 flex items-center gap-2 border-t border-border pt-4 text-[0.95rem] text-muted-foreground">
+        <Lock aria-hidden="true" className="size-4 shrink-0" />
+        {t.private}
       </p>
     </div>
   )

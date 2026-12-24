@@ -5,8 +5,8 @@ export type BarrierId = 'awareness' | 'financial' | 'staff' | 'language' | 'refe
 export interface JourneyStep {
   title: string
   body: string
-  /** Who is usually responsible for this step. */
-  who?: 'You' | 'Your doctor’s office' | 'The specialist’s office' | 'The clinic or hospital' | 'Your insurance' | 'A navigator or caseworker'
+  /** Who is usually responsible for this step, in the guide's language (e.g. "You", "Usted"). */
+  who?: string
   /** Rough timing, e.g. "Within 1 week". Always phrased as "usually". */
   timing?: string
 }

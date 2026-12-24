@@ -2,10 +2,17 @@ import { useState } from 'react'
 import { Check, Copy, Printer } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
+import { useCopy, type Localized } from '@/i18n/lang'
 
-export function CopyButton({ text, label = 'Copy questions' }: { text: string; label?: string }) {
+const copy: Localized<{ copy: string; copied: string; print: string }> = {
+  en: { copy: 'Copy', copied: 'Copied. Paste it into a text or WhatsApp.', print: 'Print' },
+  es: { copy: 'Copiar', copied: 'Copiado. Péguelo en un texto o WhatsApp.', print: 'Imprimir' },
+}
+
+export function CopyButton({ text, label }: { text: string; label?: string }) {
+  const t = useCopy(copy)
   const [copied, setCopied] = useState(false)
-  async function copy() {
+  async function onCopy() {
     try {
       await navigator.clipboard.writeText(text)
       setCopied(true)
@@ -15,17 +22,18 @@ export function CopyButton({ text, label = 'Copy questions' }: { text: string; l
     }
   }
   return (
-    <Button type="button" variant="secondary" size="sm" onClick={copy} className="print:hidden">
+    <Button type="button" variant="outline" size="sm" onClick={onCopy} className="print:hidden">
       {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
-      <span aria-live="polite">{copied ? 'Copied — paste into a text or WhatsApp' : label}</span>
+      <span aria-live="polite">{copied ? t.copied : (label ?? t.copy)}</span>
     </Button>
   )
 }
 
-export function PrintButton({ label = 'Print' }: { label?: string }) {
+export function PrintButton({ label }: { label?: string }) {
+  const t = useCopy(copy)
   return (
-    <Button type="button" variant="secondary" size="sm" onClick={() => window.print()} className="print:hidden">
-      <Printer aria-hidden="true" /> {label}
+    <Button type="button" variant="outline" size="sm" onClick={() => window.print()} className="print:hidden">
+      <Printer aria-hidden="true" /> {label ?? t.print}
     </Button>
   )
 }

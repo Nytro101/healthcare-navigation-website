@@ -1,7 +1,9 @@
 import { MotionConfig } from 'framer-motion'
 import { HashRouter, Route, Routes } from 'react-router-dom'
 
+import { AssistantProvider } from '@/assistant/context'
 import { Layout } from '@/components/layout/Layout'
+import { LanguageProvider } from '@/i18n/lang'
 import About from '@/pages/About'
 import Contact from '@/pages/Contact'
 import Directory from '@/pages/Directory'
@@ -20,6 +22,8 @@ import Organizations from '@/pages/Organizations'
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
+      <LanguageProvider>
+      <AssistantProvider>
       <HashRouter>
         <Routes>
           <Route element={<Layout />}>
@@ -35,6 +39,8 @@ export default function App() {
           </Route>
         </Routes>
       </HashRouter>
+      </AssistantProvider>
+      </LanguageProvider>
     </MotionConfig>
   )
 }
