@@ -51,7 +51,7 @@ interface DirCopy {
 const copy: Localized<DirCopy> = {
   en: {
     title: 'Resources',
-    intro: 'Help near Houston and Katy, each one checked by a real person.',
+    intro: 'Help near Houston and Katy. We mark a listing “Checked” only after we confirm it.',
     sampleTitle: 'These are samples for now.',
     sampleLine: 'We are calling our first local organizations to check them.',
     suggest: 'Suggest one',
@@ -75,7 +75,7 @@ const copy: Localized<DirCopy> = {
   },
   es: {
     title: 'Recursos',
-    intro: 'Ayuda cerca de Houston y Katy, cada una revisada por una persona.',
+    intro: 'Ayuda cerca de Houston y Katy. Solo marcamos un recurso como “Revisado” después de confirmarlo.',
     sampleTitle: 'Por ahora son ejemplos.',
     sampleLine: 'Estamos llamando a las primeras organizaciones locales para revisarlas.',
     suggest: 'Sugerir una',

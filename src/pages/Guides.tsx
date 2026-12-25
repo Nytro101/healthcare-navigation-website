@@ -14,7 +14,7 @@ import { cn } from '@/lib/utils'
 const copy: Localized<{ title: string; intro: string; words: string; wordsIntro: string; find: string; none: string }> = {
   en: {
     title: 'Guides',
-    intro: 'Pick your situation. Each guide fits on one printed page.',
+    intro: 'Pick your situation. You can print or share any guide.',
     words: 'Healthcare words',
     wordsIntro: 'Plain meanings for words you hear at the clinic.',
     find: 'Find a word',
@@ -22,7 +22,7 @@ const copy: Localized<{ title: string; intro: string; words: string; wordsIntro:
   },
   es: {
     title: 'Guías',
-    intro: 'Elija su situación. Cada guía cabe en una página impresa.',
+    intro: 'Elija su situación. Puede imprimir o compartir cualquier guía.',
     words: 'Palabras de salud',
     wordsIntro: 'Significados sencillos de palabras que oye en la clínica.',
     find: 'Buscar una palabra',
