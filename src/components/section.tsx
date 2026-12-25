@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 
+import { RevealText } from '@/components/RevealText'
 import { cn } from '@/lib/utils'
 
 export function Container({ className, children }: { className?: string; children: ReactNode }) {
@@ -59,14 +60,18 @@ export function PageHero({
 }) {
   return (
     <section>
-      <Container className="grid grid-cols-1 items-center gap-8 pb-10 pt-12 sm:pt-16 lg:grid-cols-[1fr_auto] lg:gap-16">
+      <div className="mx-2 mb-10 mt-2 rounded-[32px] bg-sage-soft sm:mx-4 sm:rounded-[44px] print:m-0 print:bg-white">
+      <Container className="grid grid-cols-1 items-center gap-8 py-12 sm:py-16 lg:min-h-[22rem] lg:grid-cols-[1fr_auto] lg:gap-16">
         <div>
-          <h1 className="max-w-3xl text-[clamp(2.6rem,6vw,4.6rem)] leading-[1.02] tracking-[-0.035em]">{title}</h1>
-          {intro && <p className="mt-5 max-w-2xl text-xl leading-relaxed text-muted-foreground">{intro}</p>}
+          <h1 className="max-w-3xl text-[clamp(2.6rem,6vw,4.6rem)] leading-[1.02] tracking-[-0.035em]">
+            <RevealText text={title} />
+          </h1>
+          {intro && <p className="mt-5 max-w-2xl text-xl leading-relaxed text-ink">{intro}</p>}
           {children}
         </div>
-        {art && <div className="hidden justify-self-end lg:block print:hidden">{art}</div>}
+        {art && <div className="float hidden justify-self-end lg:block print:hidden">{art}</div>}
       </Container>
+      </div>
     </section>
   )
 }

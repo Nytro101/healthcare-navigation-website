@@ -3,7 +3,7 @@ import { Search } from 'lucide-react'
 import { useSearchParams } from 'react-router-dom'
 
 import { GuideCard } from '@/components/GuideCard'
-import { SpotInterpreter } from '@/components/illustrations'
+import { SpotInterpreter, SpotReferral } from '@/components/illustrations'
 import { Reveal } from '@/components/Reveal'
 import { Container, Lattice, PageHero, SectionTitle } from '@/components/section'
 import { Input } from '@/components/ui/input'
@@ -51,7 +51,7 @@ export default function Guides() {
 
   return (
     <>
-      <PageHero title={t.title} intro={t.intro} />
+      <PageHero title={t.title} intro={t.intro} art={<SpotReferral className="size-56" />} />
 
       <section className="pb-14">
         <Container>

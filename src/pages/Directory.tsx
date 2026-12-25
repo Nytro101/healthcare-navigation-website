@@ -217,7 +217,7 @@ export default function Directory() {
 
   return (
     <>
-      <PageHero title={t.title} intro={t.intro} />
+      <PageHero title={t.title} intro={t.intro} art={<SpotClinic className="size-56" />} />
 
       <Container className="pb-12">
         {verifiedCount === 0 && (

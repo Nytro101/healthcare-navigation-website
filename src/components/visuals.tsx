@@ -71,8 +71,8 @@ export function Timeline({ steps, caption }: { steps: { when: string; title: str
 /** A short feature tile: picture on top, title, one line. */
 export function FeatureTile({ art, title, line }: { art: ReactNode; title: string; line: string }) {
   return (
-    <div className="paper-card flex h-full flex-col items-center p-6 text-center">
-      {art}
+    <div className="paper-card lift group flex h-full flex-col items-center p-6 text-center">
+      <span className="wiggle">{art}</span>
       <h3 className="mt-4 text-[1.4rem] leading-snug">{title}</h3>
       <p className="mt-1 text-muted-foreground">{line}</p>
     </div>

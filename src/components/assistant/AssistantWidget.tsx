@@ -148,9 +148,9 @@ export function AssistantWidget() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
-            className="fixed bottom-4 right-4 z-40 flex cursor-pointer items-center gap-2.5 rounded-2xl bg-ink py-1.5 pl-1.5 pr-5 font-semibold text-card shadow-[0_10px_30px_rgba(18,52,59,0.25)] hover:-translate-y-0.5 sm:bottom-6 sm:right-6"
+            className="fixed bottom-4 right-4 z-40 flex cursor-pointer items-center gap-2.5 rounded-full border-2 border-card bg-ink py-1.5 pl-1.5 pr-5 font-semibold text-card shadow-[0_10px_30px_rgba(18,52,59,0.25)] hover:-translate-y-0.5 sm:bottom-6 sm:right-6"
           >
-            <HelperFace className="size-10 rounded-xl bg-card" />
+            <HelperFace className="size-10 rounded-full bg-card" />
             {t.launcher}
           </motion.button>
         )}

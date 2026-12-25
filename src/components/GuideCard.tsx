@@ -2,20 +2,27 @@ import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 import { GuideSpot } from '@/components/illustrations'
+import { useContent } from '@/data'
 import type { Journey } from '@/data/types'
 import { useCopy } from '@/i18n/lang'
 import { ui } from '@/i18n/ui'
+import { cn } from '@/lib/utils'
+
+/** Picture backgrounds, ordered so neighbors differ in both the two- and three-column grids. */
+const colors = ['bg-terracotta', 'bg-amber', 'bg-sage', 'bg-sage', 'bg-terracotta', 'bg-amber']
 
 /** A guide as a picture card: illustration, title, one link. The summary is left for the guide page. */
 export function GuideCard({ journey, showSummary = false }: { journey: Journey; showSummary?: boolean }) {
   const t = useCopy(ui)
+  const { journeys } = useContent()
+  const color = colors[Math.max(0, journeys.findIndex((j) => j.slug === journey.slug)) % colors.length]
   return (
     <Link
       to={`/guides/${journey.slug}`}
-      className="paper-card group flex h-full flex-row overflow-hidden transition-transform hover:-translate-y-1 sm:flex-col"
+      className="paper-card group flex h-full flex-row lift overflow-hidden sm:flex-col"
     >
-      <span className="grid shrink-0 place-items-center bg-secondary px-3 sm:py-6">
-        <GuideSpot slug={journey.slug} className="size-16 transition-transform group-hover:scale-105 sm:size-24" />
+      <span className={cn('grid shrink-0 place-items-center px-3 transition-colors duration-300 group-hover:bg-ink sm:py-8', color)}>
+        <GuideSpot slug={journey.slug} className="wiggle size-16 sm:size-28" />
       </span>
       <span className="flex flex-1 flex-col p-5">
         <span className="font-serif text-[1.45rem] leading-snug text-ink">{journey.title}</span>

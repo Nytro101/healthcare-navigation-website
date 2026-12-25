@@ -96,7 +96,13 @@ CarePath's look is "wayfinding": a calm, clear path from referral to visit. Less
 - **Text budget:** one-line intros. A card has a picture, a title and at most one sentence. Longer detail goes in
   a fold (`<details>`) that opens by itself when printed.
 - **Pictures:** draw new ones in `illustrations.tsx` using the same palette and 2.5px ink lines. No stock photos.
-- **Motion:** cards rise gently into view once (`Reveal`). Reduced-motion settings turn this off.
+- **Stages:** page headers and big home sections sit in rounded full-width panels (`rounded-[44px]`) in ink, soft teal
+  or marigold. Pictures sit on solid marigold, coral or teal.
+- **Motion:** cards rise into view once (`Reveal`), headlines rise word by word (`RevealText`), the home map draws its
+  route (`HeroMap`), and "How it works" changes its picture as you scroll (`StepsStory`). Cards lift and rock their
+  picture on hover (`lift`, `wiggle`). Reduced-motion settings turn movement off; test with that setting on.
+- **Finding things:** the Guides menu shows every guide with its picture (`GuidesMenu`), the home page starts with a
+  search box (`openSearch()` opens it from anywhere), and the header hides while reading down and returns on scroll up.
 
 ### Accessibility rules (please keep these)
 

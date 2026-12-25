@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { motion } from 'framer-motion'
 import { Outlet, useLocation } from 'react-router-dom'
 
 import { AssistantWidget } from '@/components/assistant/AssistantWidget'
@@ -37,7 +38,10 @@ export function Layout() {
       <EmergencyBar />
       <SiteHeader />
       <main id="main" ref={mainRef} tabIndex={-1} className="flex-1 outline-none">
-        <Outlet />
+        {/* A short fade so changing pages feels continuous. */}
+        <motion.div key={pathname} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+          <Outlet />
+        </motion.div>
       </main>
       <SiteFooter />
       <AssistantWidget />

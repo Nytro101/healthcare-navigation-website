@@ -1,10 +1,10 @@
-import { ArrowUpRight, ShieldCheck } from 'lucide-react'
+import { ArrowUpRight, Search, ShieldCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 import { useAssistant } from '@/assistant/context'
 import { GuideCard } from '@/components/GuideCard'
+import { HeroMap } from '@/components/HeroMap'
 import {
-  FamilyScene,
   HelperFace,
   SpotCalendar,
   SpotClipboard,
@@ -12,11 +12,13 @@ import {
   SpotHeart,
   SpotPhone,
   SpotReferral,
-  WavyLine,
 } from '@/components/illustrations'
 import { QuickGuide } from '@/components/QuickGuide'
+import { openSearch } from '@/components/layout/search'
 import { Reveal } from '@/components/Reveal'
-import { Container, Lattice, SectionTitle } from '@/components/section'
+import { RevealText } from '@/components/RevealText'
+import { StepsStory } from '@/components/StepsStory'
+import { Container, SectionTitle } from '@/components/section'
 import { Button } from '@/components/ui/button'
 import { site } from '@/config/site'
 import { useContent } from '@/data'
@@ -26,9 +28,7 @@ interface HomeCopy {
   pilot: string
   title: string
   lead: string
-  findGuide: string
-  forOrgs: string
-  caption: [string, string]
+  searchPrompt: string
   howTitle: string
   how: { title: string; line: string }[]
   guidesTitle: string
@@ -51,9 +51,7 @@ const copy: Localized<HomeCopy> = {
     pilot: 'Student-led pilot in Houston and Katy',
     title: 'From referral to a real appointment.',
     lead: 'After a doctor refers you, we check in until the visit really happens.',
-    findGuide: 'Find your guide',
-    forOrgs: 'For organizations',
-    caption: ['We stay with you', 'until the visit happens.'],
+    searchPrompt: 'What do you need help with?',
     howTitle: 'How it works',
     how: [
       { title: 'You get a referral', line: 'Your doctor sends you to a specialist.' },
@@ -79,9 +77,7 @@ const copy: Localized<HomeCopy> = {
     pilot: 'Piloto estudiantil en Houston y Katy',
     title: 'De la referencia a una cita de verdad.',
     lead: 'Después de que su médico lo refiere, lo acompañamos hasta que la cita de verdad ocurra.',
-    findGuide: 'Buscar su guía',
-    forOrgs: 'Para organizaciones',
-    caption: ['Lo acompañamos', 'hasta que llegue a su cita.'],
+    searchPrompt: '¿Con qué necesita ayuda?',
     howTitle: 'Cómo funciona',
     how: [
       { title: 'Recibe una referencia', line: 'Su médico lo envía a un especialista.' },
@@ -114,64 +110,54 @@ export default function Home() {
 
   return (
     <>
-      {/* HERO */}
-      <section>
-        <Container className="grid grid-cols-1 items-center gap-12 pb-12 pt-10 sm:pt-14 lg:min-h-[min(calc(100svh-7rem),46rem)] lg:grid-cols-[1.05fr_0.95fr]">
-          <div>
-            <p className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-border bg-card px-4 py-1.5 font-semibold text-ink">
-              <ShieldCheck aria-hidden="true" className="size-5 text-sage-text" />
-              {t.pilot}
-            </p>
-            <h1 className="mt-6 max-w-3xl text-[clamp(3rem,7vw,6rem)] leading-[0.98] tracking-[-0.045em]">{t.title}</h1>
-            <p className="mt-6 max-w-xl text-xl leading-relaxed text-muted-foreground sm:text-[1.35rem]">{t.lead}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button asChild size="lg">
-                <Link to="/guides">{t.findGuide}</Link>
-              </Button>
-              <Button asChild size="lg" variant="outline">
-                <Link to="/organizations">{t.forOrgs}</Link>
-              </Button>
+      {/* HERO: the promise, a search box, and a map where the route draws itself */}
+      <section className="px-2 pt-2 sm:px-4">
+        <div className="rounded-[32px] bg-ink text-card sm:rounded-[44px]">
+          <Container className="grid grid-cols-1 items-center gap-12 py-10 sm:py-14 lg:min-h-[min(calc(100svh-9rem),48rem)] lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+            <div>
+              <h1 className="max-w-3xl text-[clamp(2.9rem,6.6vw,5.9rem)] leading-[0.98] tracking-[-0.045em] text-card">
+                <RevealText text={t.title} />
+              </h1>
+              <Reveal delay={0.35}>
+                <p className="mt-6 max-w-xl text-xl leading-relaxed text-[#cfe0de] sm:text-[1.35rem]">{t.lead}</p>
+                <button
+                  type="button"
+                  onClick={openSearch}
+                  className="group mt-8 flex min-h-16 w-full max-w-xl cursor-pointer items-center gap-3 rounded-full bg-card py-2 pl-5 pr-2 text-left text-base sm:pl-6 sm:text-lg text-muted-foreground transition-shadow hover:shadow-[0_0_0_4px_#f2b134]"
+                >
+                  <span className="flex-1">{t.searchPrompt}</span>
+                  <span className="grid size-12 shrink-0 place-items-center rounded-full bg-terracotta text-ink transition-transform duration-300 group-hover:scale-105">
+                    <Search aria-hidden="true" className="size-5" />
+                  </span>
+                </button>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {journeys.slice(0, 3).map((j) => (
+                    <li key={j.slug}>
+                      <Link
+                        to={`/guides/${j.slug}`}
+                        className="inline-flex min-h-11 items-center rounded-full border-[1.5px] border-card/35 px-4 text-base font-semibold text-card transition-colors hover:border-card hover:bg-card hover:text-ink"
+                      >
+                        {j.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-8 flex items-center gap-2 text-[#cfe0de]">
+                  <ShieldCheck aria-hidden="true" className="size-5 shrink-0 text-terracotta" />
+                  {t.pilot}
+                </p>
+              </Reveal>
             </div>
-          </div>
-          <figure className="mx-auto w-full max-w-[34rem]">
-            <div className="rounded-[40px] bg-sage-soft px-4 pt-6">
-              <FamilyScene className="w-full" />
-            </div>
-            <figcaption className="mt-5 text-center font-serif text-[1.3rem] font-semibold leading-snug text-ink">
-              {t.caption[0]},
-              <br />
-              <span className="wavy">{t.caption[1]}</span>
-            </figcaption>
-          </figure>
-        </Container>
+            <HeroMap labels={t.how.slice(1).map((s) => s.title)} className="mx-auto max-w-[34rem] print:hidden" />
+          </Container>
+        </div>
       </section>
 
-      <Lattice />
-
-      {/* HOW IT WORKS: four pictures, one line each */}
-      <section className="py-14" aria-labelledby="how-title">
+      {/* HOW IT WORKS: a scroll story, one picture per step */}
+      <section className="pb-14 pt-20 sm:pt-28" aria-labelledby="how-title">
         <Container>
-          <SectionTitle id="how-title" title={t.howTitle} center />
-          <ol className="relative grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-            <WavyLine className="pointer-events-none absolute left-[12%] right-[12%] top-16 hidden h-5 text-sage lg:block" />
-            {t.how.map((step, i) => {
-              const Art = howArt[i]
-              return (
-                <li key={step.title}>
-                  <Reveal delay={i * 0.08} className="relative flex flex-col items-center text-center">
-                    <span className="relative grid size-32 place-items-center rounded-[36px] bg-card border border-border">
-                      <Art className="size-24" />
-                      <span className="absolute -right-1 -top-1 grid size-9 place-items-center rounded-full bg-terracotta font-serif text-lg font-bold text-ink">
-                        {i + 1}
-                      </span>
-                    </span>
-                    <h3 className="mt-5 text-2xl">{step.title}</h3>
-                    <p className="mt-1 max-w-[16rem] text-muted-foreground">{step.line}</p>
-                  </Reveal>
-                </li>
-              )
-            })}
-          </ol>
+          <SectionTitle id="how-title" title={t.howTitle} />
+          <StepsStory steps={t.how.map((step, i) => ({ ...step, Art: howArt[i] }))} />
         </Container>
       </section>
 
@@ -191,10 +177,8 @@ export default function Home() {
         </Container>
       </section>
 
-      <Lattice />
-
       {/* QUICK QUESTIONS */}
-      <section className="py-14" aria-labelledby="ask-title">
+      <section className="mx-2 my-10 rounded-[32px] bg-sage-soft py-14 sm:mx-4 sm:rounded-[44px] sm:py-20" aria-labelledby="ask-title">
         <Container>
           <SectionTitle id="ask-title" title={t.askTitle} intro={t.askIntro} />
           <QuickGuide />
@@ -206,11 +190,11 @@ export default function Home() {
         <section className="py-6">
           <Container>
             <Reveal>
-              <div className="paper-card flex flex-col items-center gap-5 p-6 text-center sm:flex-row sm:p-8 sm:text-left">
-                <HelperFace className="size-24 shrink-0 rounded-full bg-sage-soft" />
+              <div className="flex flex-col items-center gap-5 rounded-[32px] bg-terracotta p-6 text-center sm:flex-row sm:p-10 sm:text-left">
+                <HelperFace className="size-24 shrink-0 rounded-full border-4 border-card" />
                 <div className="flex-1">
                   <h2 className="text-[2rem] leading-tight">{t.askTitle2}</h2>
-                  <p className="mt-1 text-lg text-muted-foreground">{t.askLine}</p>
+                  <p className="mt-1 text-lg text-ink">{t.askLine}</p>
                 </div>
                 <Button size="lg" onClick={() => assistant.open()}>
                   {t.askButton}
@@ -229,8 +213,8 @@ export default function Home() {
             { Art: SpotHands, title: t.helpTitle, line: t.helpLine, link: t.helpLink, to: '/get-involved' },
           ].map(({ Art, title, line, link, to }, i) => (
             <Reveal key={to} delay={i * 0.08} className="h-full">
-              <Link to={to} className="paper-card group flex h-full items-center gap-4 p-5 sm:gap-5 sm:p-6 transition-transform hover:-translate-y-1">
-                <Art className="size-16 shrink-0 sm:size-24" />
+              <Link to={to} className="paper-card lift group flex h-full items-center gap-4 p-5 sm:gap-5 sm:p-8">
+                <Art className="wiggle size-16 shrink-0 sm:size-28" />
                 <span className="min-w-0">
                   <span className="block font-serif text-[1.45rem] leading-tight text-ink sm:text-[1.6rem]">{title}</span>
                   <span className="mt-1 block text-muted-foreground">{line}</span>
