@@ -182,5 +182,7 @@ adult oversight, consent, privacy, retention, and escalation procedures are appr
 
 **One-time setup:** in the GitHub repo, go to **Settings → Pages → Build and deployment → Source** and choose
 **GitHub Actions**. (If Pages is set to "Deploy from a branch", it will serve the unbuilt source and the site will be blank.)
+As a safety net, the workflow waits for GitHub's built-in deploy and publishes after it, but the site can still be blank for
+a short time on each push until this setting is changed.
 
 The site uses hash URLs (`/#/guides`) so it works on GitHub Pages without extra server setup.

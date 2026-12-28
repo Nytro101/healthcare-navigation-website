@@ -8,6 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read # to see whether GitHub's built-in Pages deploy is still running
   contents: read
   pages: write
   id-token: write
@@ -31,6 +32,21 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+      # While Settings → Pages → Source is "Deploy from a branch", GitHub also publishes the unbuilt
+      # source on every push, which is a blank page. Whichever deploy ends last wins, so let that one
+      # finish first. Once the Source is "GitHub Actions" this finds nothing and moves on.
+      - name: Wait for GitHub's built-in Pages deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for _ in $(seq 1 60); do
+            busy=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?branch=main&per_page=20" \
+              --jq '[.workflow_runs[] | select(.name == "pages build and deployment" and .status != "completed")] | length' || echo unknown)
+            echo "Built-in deploys still running: $busy"
+            if [ "$busy" = "0" ]; then exit 0; fi
+            sleep 5
+          done
+          echo "::warning::Still not finished after 5 minutes; deploying anyway."
 
   deploy:
     needs: build
