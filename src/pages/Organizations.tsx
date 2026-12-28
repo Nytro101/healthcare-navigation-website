@@ -34,7 +34,7 @@ const copy: Localized<OrgCopy> = {
     offerTitle: 'What we offer',
     offer: [
       { title: 'Follow-up calls', line: 'Check-ins after each referral, so your staff doesn’t chase them.' },
-      { title: 'Plain handouts', line: 'One-page guides and scripts to print or text.' },
+      { title: 'Plain handouts', line: 'Plain-language guides and scripts to print or text.' },
       { title: 'What we learn', line: 'Where referrals get stuck, with no personal details.' },
     ],
     timelineTitle: 'With each family',
@@ -60,7 +60,7 @@ const copy: Localized<OrgCopy> = {
     offerTitle: 'Lo que ofrecemos',
     offer: [
       { title: 'Llamadas de seguimiento', line: 'Llamadas después de cada referencia, para que su personal no tenga que perseguirlas.' },
-      { title: 'Folletos sencillos', line: 'Guías de una página y guiones para imprimir o mandar por texto.' },
+      { title: 'Folletos sencillos', line: 'Guías en lenguaje sencillo y guiones para imprimir o mandar por texto.' },
       { title: 'Lo que aprendemos', line: 'Dónde se atoran las referencias, sin datos personales.' },
     ],
     timelineTitle: 'Con cada familia',
